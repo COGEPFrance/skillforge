@@ -2,7 +2,7 @@
 
 ## Non publié
 
-### Revue de cohérence des données
+### PR [#17 — Revue de cohérence des données](https://github.com/COGEPFrance/skillforge/pull/17)
 
 - Part des invariants, sources de vérité et garanties immédiates ou différées.
 - Suit représentations, transactions effectives, concurrence et propriété des
