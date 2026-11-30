@@ -2,6 +2,15 @@
 
 ## Non publié
 
+### Revue des échanges de messages
+
+- Suit le parcours réellement câblé, distingue publication, livraison et effet
+  métier, et vérifie identité, acquittements et fenêtres de panne applicables.
+- Précise ordre par clé, versions, retries et erreurs définitives sans imposer
+  un broker ou un pattern. Arclith est conditionné au choix du projet.
+- Sépare preuves applicatives et garanties du transport ; coordonne les revues
+  de cohérence et résilience sans reporter les défauts directement démontrés.
+
 ### PR [#12 — Méthode et contrôles des revues de PR](https://github.com/COGEPFrance/skillforge/pull/12)
 
 - Cadre les dépôts, sources applicables et diffs complets depuis le merge-base
