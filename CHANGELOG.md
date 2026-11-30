@@ -2,7 +2,7 @@
 
 ## Non publié
 
-### Revue des tests
+### PR [#15 — Revue des tests](https://github.com/COGEPFrance/skillforge/pull/15)
 
 - Relie les scénarios aux garanties et au pouvoir de détection des assertions,
   distingue doubles, intégration réelle et preuves manquantes.
