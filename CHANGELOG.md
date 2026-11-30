@@ -2,6 +2,13 @@
 
 ## Non publié
 
+### Revue de résilience
+
+- Suit délais, annulation et budget global de retries jusqu'aux opérations réelles.
+- Examine découverte et récupération après arrêt, checkpoints, capacité et abandon.
+- Distingue injection d'erreur, interruption réelle de processus et panne
+  d'infrastructure ; adapte les exigences au contrat sans imposer de pattern.
+
 ### PR [#12 — Méthode et contrôles des revues de PR](https://github.com/COGEPFrance/skillforge/pull/12)
 
 - Cadre les dépôts, sources applicables et diffs complets depuis le merge-base

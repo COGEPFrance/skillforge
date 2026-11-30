@@ -1,38 +1,73 @@
 ---
 name: review-resilience
-description: "Examiner les défaillances, crashes et possibilités de reprise d’un traitement. Produire une revue spécialisée sans corriger les fichiers."
+description: "Examiner les garanties face aux pannes et la reprise effective : délais, annulation, retries, état durable, récupération et abandon. Produire une revue spécialisée sans corriger les fichiers."
 ---
 
 # review-resilience
 
-## Périmètre
+## Périmètre et contrat
 
-Examiner les défaillances, crashes et possibilités de reprise d’un traitement. Identifier les fichiers, contrats et preuves utiles ; ne pas élargir cette revue en audit général.
+Appliquer la [méthode commune](../../../references/review-method.md).
+Identifier révision, périmètre projet ou changement et phase préliminaire ou
+finale. Partir des pannes et garanties du projet : dépendance indisponible,
+résultat ambigu, arrêt de processus, redémarrage ou infrastructure perdue.
+Identifier opérations essentielles, dégradations admises et engagements de
+reprise existants, sans inventer de SLA ou de durabilité supplémentaire.
 
-## Critères partagés
-
-Appliquer d’abord la [méthode commune de revue](../../../references/review-method.md)
-pour cadrer le dépôt, les sources et la comparaison, même en invocation seule.
-
-- [resilience](../../../references/resilience.md)
-- [data-consistency](../../../references/data-consistency.md)
+Lire [resilience](../../../references/resilience.md) pour les contrôles du
+traitement et les sections de [data-consistency](../../../references/data-consistency.md)
+pertinentes pour ses effets durables, réservations et entrelacements.
 
 ## Examen
 
-1. Identifier la révision examinée et la phase demandée : préliminaire ou finale.
-2. Examiner limites, tentatives, erreurs définitives, état durable et points de reprise.
-3. Vérifier les scénarios de crash avant et après effets, acquittements et redémarrage ; distinguer lecture du code et reprise effectivement testée.
-4. Utiliser les contrôles pertinents disponibles, dans un environnement de test isolé et autorisé, sans mutation de la production. Relier les constats à un emplacement et un effet ; séparer faits et hypothèses.
+1. Suivre les délais jusqu'aux appels réels : timeout effectif, budget global,
+   progression du temps entre étapes et tentatives. Vérifier annulation et
+   nettoyage ; un délai expiré ne prouve pas l'arrêt de l'effet distant.
+2. Examiner les couches qui réessaient, erreurs éligibles, nombre total d'appels,
+   progression des compteurs, délais et abandon. Préserver refus définitif et
+   annulation ; vérifier amplification ou saturation selon le besoin, sans
+   imposer retry, backoff ou circuit breaker à toute opération.
+3. Suivre état durable et points de reprise avant/après chaque effet. Un
+   checkpoint doit correspondre au progrès réellement acquis. Après redémarrage,
+   identifier le chemin qui retrouve et reprend les travaux interrompus, y
+   compris ceux laissés « en cours » ; ne pas présumer un scanner ou scheduler.
+4. Examiner propriétaires, ressources occupées, limites de concurrence et travaux
+   accumulés pendant la panne. Vérifier arrêt propre, absence d'arrêt propre et
+   retour de la dépendance selon le contrat. Ne pas imposer bail ou mécanisme
+   distribué si le modèle d'exécution ne le nécessite pas.
+5. Pour résultat ambigu ou abandon, suivre reconnaissance de l'opération, rejeu,
+   réconciliation ou intervention prévue. Vérifier absence de perte silencieuse,
+   de double effet ou de succès fictif et conservation des informations utiles.
+6. Exécuter les contrôles pertinents dans un environnement isolé autorisé, sans
+   modifier les entrées ni la production. Identifier précisément la panne et
+   les effets avant/après récupération ; distinguer faits, hypothèses et limites.
 
-## Réservations et effets durables
+## Nature des preuves et frontières
 
-Si le traitement modifie unicité, verrous, réservations ou plusieurs documents,
-examiner le [cycle de vie des réservations](../../../references/data-consistency.md#cycle-de-vie-des-réservations-et-de-lunicité)
-et les [entrelacements concurrents](../../../references/data-consistency.md#entrelacements-concurrents).
-Vérifier l’état après interruption et reprise, au-delà de la réponse retournée.
+Distinguer exception injectée, connexion coupée, processus tué, redémarrage
+applicatif et redémarrage d'infrastructure. Pour valider une reprise après crash
+de processus, rechercher une interruption réelle puis un nouveau processus
+utilisant uniquement l'état durable. Ne pas transformer une garantie locale ou
+un arrêt propre en preuve de résistance à une panne plus large.
+
+Les contrôles de crash portent uniquement sur des ressources de test autorisées,
+avec périmètre et nettoyage maîtrisés. Une sonde locale ne certifie pas une
+coupure électrique ou le comportement d'un fournisseur distant absent.
+
+Signaler immédiatement les défauts établis aux frontières de messaging et
+cohérence ; transmettre les vérifications complémentaires sans présumer leurs
+résultats. Examiner les informations nécessaires à la reprise sans transformer
+la revue en audit complet d'observabilité, de performance ou de sécurité.
 
 ## Restitution
 
-Appliquer le [format de résultat](../../../workflows/review-result.md) : `PASS`, `FAIL` ou `BLOCKED`, preuves, limites et corrections attendues. Une preuve indispensable manquante ne vaut pas validation. Préciser les garanties reportées lors d’une revue préliminaire.
+Appliquer le [format commun](../../../workflows/review-result.md) : `PASS`,
+`FAIL` ou `BLOCKED`, garanties, scénarios, preuves, limites et corrections
+attendues. Une garantie rompue démontrée donne `FAIL`. Une preuve ou décision
+indispensable inaccessible donne `BLOCKED`, pas la seule absence d'un pattern.
+Une dépendance optionnelle absente ne bloque pas les garanties indépendantes
+établies. En phase préliminaire, réserver les preuves exigeant l'implémentation
+ou l'environnement final.
 
-Ne pas corriger le code ni lancer le prochain agent. Le workflow décide du passage suivant et applique la [boucle de correction](../../../workflows/correction-loop.md).
+Ne pas corriger les fichiers ni lancer le prochain agent. Le workflow décide
+du passage suivant et applique la [boucle de correction](../../../workflows/correction-loop.md).
