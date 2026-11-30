@@ -2,6 +2,16 @@
 
 ## Non publié
 
+### Revue des tests
+
+- Relie les scénarios aux garanties et au pouvoir de détection des assertions,
+  distingue doubles, intégration réelle et preuves manquantes.
+- Précise isolation, ordre, nettoyage et attente asynchrone ; conserve les
+  validations préliminaires sans certifier un comportement encore absent.
+- Applique les conventions de doubles et seuils du projet plutôt qu'une
+  interdiction universelle des fakes ou un seuil de couverture fixe. Aligne
+  les deux skills de production qui répétaient ces règles.
+
 ### PR [#12 — Méthode et contrôles des revues de PR](https://github.com/COGEPFrance/skillforge/pull/12)
 
 - Cadre les dépôts, sources applicables et diffs complets depuis le merge-base
