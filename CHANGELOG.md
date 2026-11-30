@@ -2,7 +2,7 @@
 
 ## Non publié
 
-### Revue des échanges de messages
+### PR [#16 — Revue des échanges de messages](https://github.com/COGEPFrance/skillforge/pull/16)
 
 - Suit le parcours réellement câblé, distingue publication, livraison et effet
   métier, et vérifie identité, acquittements et fenêtres de panne applicables.
