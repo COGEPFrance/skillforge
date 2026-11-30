@@ -2,6 +2,14 @@
 
 ## Non publié
 
+### Revue de cohérence des données
+
+- Part des invariants, sources de vérité et garanties immédiates ou différées.
+- Suit représentations, transactions effectives, concurrence et propriété des
+  réservations ; précise résultats ambigus, rejeux, migrations et convergence.
+- Adapte les preuves au moteur et à la configuration sans imposer de pattern,
+  et coordonne les revues voisines sans reporter les défauts établis.
+
 ### PR [#12 — Méthode et contrôles des revues de PR](https://github.com/COGEPFrance/skillforge/pull/12)
 
 - Cadre les dépôts, sources applicables et diffs complets depuis le merge-base
