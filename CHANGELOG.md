@@ -2,7 +2,7 @@
 
 ## Non publié
 
-### Revue de résilience
+### PR [#18 — Revue de résilience](https://github.com/COGEPFrance/skillforge/pull/18)
 
 - Suit délais, annulation et budget global de retries jusqu'aux opérations réelles.
 - Examine découverte et récupération après arrêt, checkpoints, capacité et abandon.
