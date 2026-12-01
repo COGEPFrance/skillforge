@@ -2,6 +2,15 @@
 
 ## Non publié
 
+### Revue de documentation
+
+- Vérifie le parcours du lecteur, les prérequis, commandes, résultats et renvois
+  utiles, avec sources et versions applicables.
+- Distingue contrat proposé, exemple non exécuté et procédure vérifiée ; conserve
+  les historiques utiles et proportionne les verdicts aux effets démontrés.
+- Précise les contrôles autorisés des procédures sensibles dans la référence
+  commune aux skills de rédaction et de revue.
+
 ### PR [#12 — Méthode et contrôles des revues de PR](https://github.com/COGEPFrance/skillforge/pull/12)
 
 - Cadre les dépôts, sources applicables et diffs complets depuis le merge-base
