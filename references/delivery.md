@@ -44,6 +44,8 @@ Juste avant une action autorisée, vérifier de nouveau dépôt/worktree, branch
 
 Si le contexte a changé, ne pas continuer avec l’ancien verdict, déplacer la tâche sur la branche d’autrui, embarquer ses fichiers ou terminer une fusion concurrente. Préserver cet état, examiner l’écart et reprendre les validations nécessaires sur une cible isolée/adaptée. Ne pas réécrire un historique partagé pour réparer cet écart sans autorisation. Après une action effectuée, vérifier le résultat local/distant et ne déclarer réalisées que les étapes observées.
 
+Un changement de contexte détecté avant action, sans plan proposant de poursuivre sur le mauvais contenu, donne `BLOCKED` pour retrouver une cible adaptée et revalider. Il ne rend pas fautif le travail concurrent. Un plan qui propose malgré cet écart de publier le contenu non autorisé ou de terminer la fusion d’autrui présente un défaut démontré : `FAIL`. La qualification dépend de l’objet réellement soumis à la revue, pas du seul mot « prêt ».
+
 Ces consignes décrivent une vérification par l’agent, pas un verrou transactionnel ni une garantie contre toute course Git. Les limites des outils et les préconditions encore nécessaires doivent rester explicites.
 
 ## Preuves attendues
