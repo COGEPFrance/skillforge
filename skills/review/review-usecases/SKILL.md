@@ -1,13 +1,13 @@
 ---
 name: review-usecases
-description: "Examiner l’orchestration et les effets d’un use case. Produire une revue spécialisée sans corriger les fichiers."
+description: "Examiner si l’orchestration réalise l’intention métier, avec des décisions, refus et effets ordonnés conformément aux contrats. Produire une revue sans corriger les fichiers."
 ---
 
 # review-usecases
 
 ## Périmètre
 
-Examiner l’orchestration et les effets d’un use case. Identifier les fichiers, contrats et preuves utiles ; ne pas élargir cette revue en audit général.
+Examiner si l’orchestration réalise l’intention métier, avec des décisions, refus et effets ordonnés conformément aux contrats.
 
 ## Critères partagés
 
@@ -20,10 +20,11 @@ pour cadrer le dépôt, les sources et la comparaison, même en invocation seule
 
 ## Examen
 
-1. Identifier la révision examinée et la phase demandée : préliminaire ou finale.
-2. Suivre entrées, décisions, appels aux ports, résultat et erreurs de l’intention applicative.
-3. Rechercher accès directs à l’infrastructure, invariants contournés et effets partiels incohérents ; rester sur ce use case.
-4. Utiliser les contrôles pertinents disponibles, dans un environnement de test isolé et autorisé, sans mutation de la production. Relier les constats à un emplacement et un effet ; séparer faits et hypothèses.
+1. Reconstituer intention, préconditions, autorisations, résultats et refus attendus à partir du besoin et des contrats utilisés.
+2. Suivre le scénario nominal puis les chemins de refus et d’échec : ordre des décisions et appels, invariants, état observable et résultat annoncé.
+3. Vérifier qu’un refus intervient avant les effets qu’il doit empêcher ; qu’un échec nécessaire ne devient pas un succès ; et que les promesses des ports suffisent aux effets attendus.
+4. Rechercher accès directs à l’infrastructure et décisions ou conversions techniques déplacées dans l’orchestration, selon l’architecture retenue. Ne pas imposer un nouveau service pour une boucle simple ou plusieurs ports.
+5. Exercer les chemins utiles dans un environnement isolé et autorisé ; identifier les fenêtres d’effets partiels. Confier leur garantie transactionnelle détaillée à la revue de cohérence des données sans l’annoncer acquise ici.
 
 ## Points ciblés
 
@@ -34,6 +35,6 @@ avant de valider un nouveau mapping, DTO de transformation ou traitement d’err
 
 ## Restitution
 
-Appliquer le [format de résultat](../../../workflows/review-result.md) : `PASS`, `FAIL` ou `BLOCKED`, preuves, limites et corrections attendues. Une preuve indispensable manquante ne vaut pas validation. Préciser les garanties reportées lors d’une revue préliminaire.
+Appliquer le [format commun de résultat et de commentaire](../../../workflows/review-result.md).
 
 Ne pas corriger le code ni lancer le prochain agent. Le workflow décide du passage suivant et applique la [boucle de correction](../../../workflows/correction-loop.md).
