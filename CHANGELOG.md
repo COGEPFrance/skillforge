@@ -2,6 +2,19 @@
 
 ## Non publié
 
+### PR [#18 — Revue de résilience](https://github.com/COGEPFrance/skillforge/pull/18)
+
+- Suit délais, annulation et budget global de retries jusqu'aux opérations réelles.
+- Examine découverte et récupération après arrêt, checkpoints, capacité et abandon.
+- Distingue injection d'erreur, interruption réelle de processus et panne
+  d'infrastructure ; adapte les exigences au contrat sans imposer de pattern.
+- Réserve l’interruption réelle à un enfant temporaire créé par le test, avec
+  identité vérifiée, timeouts et nettoyage borné ; exclut les processus préexistants,
+  partagés, distants et de production.
+- Aligne le skill de test de reprise : injection d’erreur pour les garanties
+  locales, crash réel et nouveau processus sur le seul état durable pour la
+  reprise de processus.
+
 ### PR [#17 — Revue de cohérence des données](https://github.com/COGEPFrance/skillforge/pull/17)
 
 - Part des invariants, sources de vérité et garanties immédiates ou différées.
