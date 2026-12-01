@@ -11,6 +11,9 @@
   décisions et effets, et les garanties réellement obtenues par les adapters.
 - Distingue périmètre changement/projet, hypothèses et décisions indispensables,
   preuves disponibles et limites des autres revues spécialisées.
+- Centralise le cadrage dans la méthode commune et la restitution dans le
+  format partagé de résultat et de commentaire. Rend explicite la conformité
+  de l’adapter au port et distingue preuves techniques et simulations.
 - Ajoute seize cas dans le dépôt de tests compagnon, dont une régression sur les
   garanties définies dans la documentation sans répétition dans les docstrings.
 
@@ -22,9 +25,24 @@
   avec distinction entre review de changement et review globale du projet.
 - Précise le traitement des décisions absentes ou contradictoires, de la dette
   indépendante et des frontières avec les autres reviewers.
+- Clarifie périmètre et phase de validation, exclut la dette indépendante des
+  constats de PR et nomme les revues spécialisées auxquelles passer le relais.
+- Archive les manifestes et critères de la première campagne avec leurs limites
+  de traçabilité ; exige un lien durable vers les preuves depuis la PR.
 - Définit l’évaluation progressive des skills avec le dépôt local séparé
   `skillforge-tests`, ses cas et ses attentes. L’outillage de préparation ne
   remplace ni une exécution du reviewer ni l’évaluation de ses constats.
+
+### PR [#12 — Méthode et contrôles des revues de PR](https://github.com/COGEPFrance/skillforge/pull/12)
+
+- Cadre les dépôts, sources applicables et diffs complets depuis le merge-base
+  dans une méthode commune chargée par les 20 skills de revue.
+- Précise la compatibilité des valeurs et validations, l’identité des gardes
+  historiques, le cycle de vie des réservations et les entrelacements concurrents.
+- Exige les preuves de non-régression, de normalisation et d’état durable complet,
+  et la réutilisation des contrats et réponses d’erreur adaptés au flux existant.
+- Définit les gravités et commentaires prêts à publier, sans publication
+  automatique ; conserve les verdicts, contrôles autorisés et choix de tests.
 
 ### PR [#9 — Personnalisation des skills](https://github.com/COGEPFrance/skillforge/pull/9)
 

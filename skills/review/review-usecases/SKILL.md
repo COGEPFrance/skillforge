@@ -11,24 +11,12 @@ Examiner si l’orchestration réalise l’intention métier, avec des décision
 
 ## Critères partagés
 
+Appliquer d’abord la [méthode commune de revue](../../../references/review-method.md)
+pour cadrer le dépôt, les sources et la comparaison, même en invocation seule.
+
 - [architecture](../../../references/architecture.md)
 - [domain-models](../../../references/domain-models.md)
 - [data-consistency](../../../references/data-consistency.md)
-
-## Cadrage du contrat
-
-Identifier le besoin, les consommateurs et les sources applicables : instructions,
-brief, documentation des contrats, décisions et usages existants. Distinguer
-promesses explicites, comportement observé et hypothèses ; une implémentation
-existante ne suffit pas à définir le comportement attendu.
-
-Préciser révision, phase et périmètre : changement ou projet. Pour un changement,
-lire les dépendances utiles mais séparer la dette indépendante des défauts qui
-bloquent ce changement ; pour une revue globale, inclure les défauts existants
-du périmètre annoncé. L’absence de documentation ne bloque pas automatiquement.
-Une décision indispensable non déterminable produit `BLOCKED`, avec le besoin
-d’arbitrage ; un défaut démontré produit `FAIL`. Ne pas créer une couche ou un
-composant pour satisfaire le parcours.
 
 ## Examen
 
@@ -42,10 +30,11 @@ composant pour satisfaire le parcours.
 
 Vérifier les contrats Pydantic pour Python, les autorisations au périmètre métier et leurs refus. Rechercher parsing de protocole, accès fichier/réseau et conversions de persistance dans l’orchestration. Une boucle simple ou plusieurs ports ne suffisent pas à imposer un nouveau service ; démontrer une responsabilité technique distincte.
 
+Rechercher les [contrats et erreurs déjà produits dans le flux](../../../references/architecture.md#contrats-et-erreurs-existants)
+avant de valider un nouveau mapping, DTO de transformation ou traitement d’erreur.
+
 ## Restitution
 
-Appliquer le [format de résultat](../../../workflows/review-result.md) : `PASS`, `FAIL` ou `BLOCKED`, preuves, limites et corrections attendues. Une preuve indispensable manquante ne vaut pas validation. Préciser les garanties reportées lors d’une revue préliminaire.
-
-Préciser les sources du contrat et distinguer faits et hypothèses. Pour chaque défaut, donner la promesse violée, le scénario, l’emplacement, la preuve, l’effet et le principe de correction ; séparer dette indépendante et suggestions.
+Appliquer le [format commun de résultat et de commentaire](../../../workflows/review-result.md).
 
 Ne pas corriger le code ni lancer le prochain agent. Le workflow décide du passage suivant et applique la [boucle de correction](../../../workflows/correction-loop.md).

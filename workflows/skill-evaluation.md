@@ -32,6 +32,12 @@ avec le dépôt de tests. Aucun moteur d’agents ni CI n’est introduit ici.
    défaut et effet démontrés, preuves et emplacements exacts, respect du périmètre,
    absence de défaut inventé ou omis. Un verdict identique avec un mauvais
    raisonnement ne valide pas le skill. Consigner chaque critère d’acceptation.
+   Depuis la PR, lier à une révision pérenne du manifeste et de la synthèse des
+   critères obtenus, accessibles aux reviewers. Réutiliser les identifiants du
+   runner (`catalog_revision`, `suite_revision`, `runner_sha256`, empreintes et
+   `run_id`) ; ne pas se limiter à un chemin local. Garder les rapports bruts
+   privés si nécessaire. Déclarer les identifiants manquants et distinguer un
+   résultat historique d’un essai du contenu corrigé.
 6. Corriger le skill seulement sur la base d’un écart expliqué. Préparer un nouvel
    essai et rejouer les cas affectés, y compris ceux qui doivent rester acceptés.
    Distinguer erreur du reviewer, ambiguïté du contrat, cas invalide et panne du
@@ -49,6 +55,10 @@ Sept cas couvrent l’hexagonal valide et sa violation, un monolithe modulaire
 valide, une documentation absente, des décisions contradictoires et une même
 dette examinée en périmètre changement puis projet. Le README du dépôt de tests
 porte les commandes d’exécution et les critères restent à côté des cas.
+
+La [synthèse archivée de la première campagne](../docs/evaluations/2026-11-26-architecture/SUMMARY.md)
+lie ses manifestes et les quatorze critères évalués. Elle porte sur le contenu
+antérieur aux corrections de revue et précise les identifiants manquants.
 
 ## Contrats et composants
 

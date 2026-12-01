@@ -26,7 +26,19 @@
 
 Présenter l’architecture comprise, les décisions et leurs sources, les scénarios suivis, les dépendances et les contrôles de frontières disponibles. Justifier une nouvelle abstraction ou dépendance par un besoin concret. Une revue de structure ne prouve pas le comportement en exécution.
 
-La lecture est globale, le verdict respecte le périmètre : pour un changement, distinguer ses défauts et conséquences de la dette indépendante ; pour une revue de projet, prioriser aussi les défauts existants dans le périmètre annoncé. Une préférence de style ne constitue pas un défaut. Une contradiction indispensable non résolue relève de `BLOCKED`, pas d’une architecture inventée par le reviewer.
+La lecture est globale, le verdict respecte le périmètre : pour un changement, garder la dette indépendante hors des constats et du verdict, avec une observation hors périmètre seulement si elle est indispensable à la compréhension ; pour une revue de projet, prioriser aussi les défauts existants dans le périmètre annoncé. Une préférence de style ne constitue pas un défaut. Une contradiction indispensable non résolue relève de `BLOCKED`, pas d’une architecture inventée par le reviewer.
+
+## Contrats et erreurs existants
+
+Avant d’ajouter un mapping, un catalogue de messages, un DTO de transformation
+ou une politique d’erreur, rechercher le contrat déjà produit dans le flux
+concerné. Le réutiliser lorsque sa sémantique et ses garanties correspondent au
+besoin. Une autre représentation doit porter une responsabilité ou un invariant
+distinct explicite ; une ressemblance de champs ne suffit pas à les fusionner.
+
+Lorsqu’une réponse d’erreur normalisée existe dans ce flux, préserver ses
+informations et garanties plutôt que reconstruire une erreur depuis l’exception
+brute. Vérifier ce contrat aux frontières entre use case, port et adapter.
 
 ## Contrats Python et dispatch
 
