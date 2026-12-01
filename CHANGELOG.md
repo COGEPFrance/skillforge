@@ -2,6 +2,14 @@
 
 ## Non publié
 
+### Revue de sécurité
+
+- Suit acteurs, frontières de confiance et droits jusqu'aux données/effets,
+  avec refus, chemins secondaires et erreurs du mécanisme de contrôle.
+- Distingue validation, protection des usages sensibles, exposition et privilèges.
+- Contextualise dépendances et preuves ; conditionne Arclith au projet et
+  conserve des verdicts limités au périmètre, sans exploitation destructive requise.
+
 ### PR [#12 — Méthode et contrôles des revues de PR](https://github.com/COGEPFrance/skillforge/pull/12)
 
 - Cadre les dépôts, sources applicables et diffs complets depuis le merge-base
