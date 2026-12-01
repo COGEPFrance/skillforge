@@ -1,42 +1,76 @@
 ---
 name: review-tests
-description: "Examiner la pertinence et la fiabilité des tests et de leurs assertions. Produire une revue spécialisée sans corriger les fichiers."
+description: "Examiner si les tests prouvent les comportements attendus et détectent les régressions pertinentes. Évaluer leurs assertions, leur isolation et leurs limites sans corriger les fichiers."
 ---
 
 # review-tests
 
-## Périmètre
+## Périmètre et sources
 
-Examiner la pertinence et la fiabilité des tests et de leurs assertions. Identifier les fichiers, contrats et preuves utiles ; ne pas élargir cette revue en audit général.
+Appliquer la [méthode commune de revue](../../../references/review-method.md).
+Identifier la révision, le périmètre projet ou changement, la phase préliminaire
+ou finale, les contrats, les règles communes et les conventions de test
+compatibles du projet. Examiner les tests et suffisamment de production pour
+établir ce qu'ils prouvent ; ne pas élargir la revue en audit général du code.
 
-## Critères partagés
-
-Appliquer d’abord la [méthode commune de revue](../../../references/review-method.md)
-pour cadrer le dépôt, les sources et la comparaison, même en invocation seule.
-
-- [testing](../../../references/testing.md)
+Lire les sections pertinentes de [testing](../../../references/testing.md) :
+preuves et non-régression pour tout examen ; mocks et fixtures pour Python ;
+cohérence durable pour les écritures et la concurrence ; couverture et CI si
+ces garanties font partie du périmètre.
 
 ## Examen
 
-1. Identifier la révision examinée et la phase demandée : préliminaire ou finale.
-2. Relier les scénarios aux comportements, risques, erreurs et limites du changement.
-3. Vérifier que les assertions détectent le défaut utile, que le composant testé reste réel et que le niveau de test prouve la garantie annoncée.
-4. Utiliser les contrôles pertinents disponibles, dans un environnement de test isolé et autorisé, sans mutation de la production. Relier les constats à un emplacement et un effet ; séparer faits et hypothèses.
+1. Relier comportements, risques, erreurs et frontières pertinents aux scénarios
+   et assertions. Signaler une lacune par un scénario concret et son effet,
+   sans exiger tous les niveaux de tests pour chaque changement.
+2. Vérifier que le test détecterait un défaut du comportement annoncé : entrées
+   discriminantes, résultat ou état attendu indépendant du calcul testé,
+   refus et absence d'effets indus. Une exécution verte, une interaction avec
+   un mock ou une ligne couverte ne suffisent pas.
+3. Suivre le chemin réellement exécuté : composant testé réel, bon symbole
+   remplacé, doubles limités aux dépendances. Distinguer unité, intégration,
+   contrat et parcours complet ; réserver les garanties que le niveau choisi
+   ne démontre pas. Un assemblage manuel ne prouve pas le vrai point d'entrée.
+4. Examiner l'isolation et la reproductibilité : fixtures et état partagé,
+   ordre, hasard, horloge, concurrence, ressources et nettoyage même sur échec.
+   Démontrer le risque concret ; respecter les règles communes et les conventions
+   compatibles du projet sans imposer une organisation de fichiers ou un outil
+   supplémentaire sans besoin.
+5. Exécuter les contrôles utiles dans l'environnement isolé autorisé et garder
+   commandes et résultats. Un contre-exemple ou une variation d'ordre peut
+   étayer un constat ; ne pas modifier les entrées ni lancer une campagne de
+   mutation systématique. Distinguer échec du produit, défaut du test et
+   dépendance indisponible. Lire les assertions même si la suite passe.
 
-## Risques comportementaux
+## Preuves et règles applicables
 
-Vérifier les [tests de non-régression et représentations acceptées](../../../references/testing.md#non-régression-et-représentations-acceptées)
-pour les corrections et validations modifiées. Pour les gardes historiques,
-réservations et écritures multiples, lire les [critères de cohérence durable et concurrence](../../../references/testing.md#cohérence-durable-et-concurrence) :
-vérifier les chemins de création et l’état final complet des gagnants et perdants,
-pas seulement les codes d’erreur ou le nombre de succès.
+Vérifier les régressions et représentations acceptées pertinentes, ainsi que
+l'état durable complet pour les garanties de transaction et de concurrence.
+Pour l'asynchrone, distinguer appel et attente effective. Pour les nouveaux TU
+Python, appliquer les [règles communes de mocks et fixtures](../../../references/testing.md#tests-unitaires-python) :
+dépendances simulées par mocks, sans créer ni réutiliser de fakes. Un fake
+préexistant hors du périmètre modifié ne déclenche pas une migration générale ;
+vérifier aussi fidélité, isolation et pouvoir de détection des doubles.
 
-## Points ciblés
-
-Pour Python, appliquer les [critères mocks et fixtures](../../../references/testing.md#tests-unitaires-python). Vérifier le composant réel, l’indépendance des doubles et les assertions d’attente asynchrones pertinentes. Les [contrôles d’architecture](../../../references/testing.md#contrôles-darchitecture-et-couverture) analysent les sources du périmètre, y compris non ajoutées à Git, sans dépendre des caches locaux. Vérifier l’absence de fakes dans les nouveaux TU et ne pas imposer une migration hors périmètre. Contrôler 80 % minimum et 90 % visés sur le périmètre non exclu, ou le seuil supérieur du projet. Vérifier la suite métier et sa couverture séparées en CI, ainsi que l’infrastructure et les jeux de données reproductibles d’intégration. Une revue préliminaire réserve les mesures qui exigent un code encore absent.
+Appliquer la [couverture commune](../../../references/testing.md#contrôles-darchitecture-et-couverture) :
+80 % minimum, 90 % visés sur le périmètre non exclu, ou le seuil supérieur du
+projet. Une quality gate inférieure ne supprime pas cet objectif. Vérifier
+exclusions, commandes et mesures de la révision examinée lorsque nécessaires ;
+une couverture élevée ne compense pas un invariant non vérifié. Une mesure
+indispensable indisponible reste une limite de validation, sans résultat inventé.
+Appliquer la [séparation métier et intégration en CI](../../../references/testing.md#tests-métier-et-intégration-en-ci) :
+suite et job métier dédiés sans base ni réseau, couverture métier affichée
+séparément et intégration sur infrastructure et données dédiées.
 
 ## Restitution
 
-Appliquer le [format de résultat](../../../workflows/review-result.md) : `PASS`, `FAIL` ou `BLOCKED`, preuves, limites et corrections attendues. Une preuve indispensable manquante ne vaut pas validation. Préciser les garanties reportées lors d’une revue préliminaire.
+Appliquer le [format commun](../../../workflows/review-result.md), avec les
+scénarios prouvés, lacunes, commandes, limites et corrections attendues.
+Un défaut de test démontré ou un scénario indispensable non protégé donne
+`FAIL`. Une preuve ou décision indispensable inaccessible donne `BLOCKED` ;
+une dépendance optionnelle absente ne bloque pas les garanties indépendantes.
+Une revue préliminaire peut donner `PASS` sur sa structure et ses assertions,
+en réservant explicitement les preuves exigeant du code encore absent.
 
-Ne pas corriger le code ni lancer le prochain agent. Le workflow décide du passage suivant et applique la [boucle de correction](../../../workflows/correction-loop.md).
+Ne pas corriger les fichiers ni lancer le prochain agent. Le workflow décide
+du passage suivant et applique la [boucle de correction](../../../workflows/correction-loop.md).

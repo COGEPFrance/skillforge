@@ -12,6 +12,22 @@
 
 Relier les scénarios aux comportements et risques. Pour les tests de crash et de charge, lire aussi les référentiels de résilience et de performance.
 
+## Pouvoir de détection et fiabilité
+
+Lire préparation, exécution et assertions : une attente calculée par la même
+fonction, une simple vérité de valeur ou le retour préconfiguré du composant
+mocké peuvent rester verts après une régression. Donner un contre-exemple
+précis plutôt qu'exiger une campagne de mutation. Le composant annoncé doit
+rester réel ; les interactions ne remplacent les résultats ou états que si
+elles constituent elles-mêmes le contrat.
+
+Vérifier l'indépendance des tests, y compris après échec : état global ou de
+classe, fixtures partagées, ordre implicite, données persistées et ressources
+non nettoyées. Contrôler hasard et horloge lorsque nécessaires ; ne pas qualifier
+un test de flaky sans mécanisme concret. Pour l'asynchrone, prouver l'attente
+si elle fait partie du contrat. Une erreur d'environnement n'est pas une
+régression produit ; une preuve indispensable absente n'est pas une réussite.
+
 ## Non-régression et représentations acceptées
 
 - Chaque correction de bug doit être protégée par un test de non-régression
