@@ -2,6 +2,14 @@
 
 ## Non publié
 
+### Revue de compatibilité
+
+- Cadre les combinaisons de versions réellement supportées et leurs preuves,
+  y compris consommateurs stricts, valeurs hors défaut et sémantique des contrats.
+- Vérifie coexistence, données historiques, migrations et reprise après nouvelles
+  écritures ; distingue rupture autorisée, régression et preuve indispensable absente.
+- Rend l’usage d’Arclith conditionnel au projet dans la référence commune.
+
 ### PR [#12 — Méthode et contrôles des revues de PR](https://github.com/COGEPFrance/skillforge/pull/12)
 
 - Cadre les dépôts, sources applicables et diffs complets depuis le merge-base
