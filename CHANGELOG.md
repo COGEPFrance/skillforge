@@ -2,6 +2,13 @@
 
 ## Non publié
 
+### Revue de performance
+
+- Cadre charge, engagements et preuves proportionnées, sans benchmark obligatoire
+  ni promesse de scalabilité sur une simple lecture de code.
+- Suit le travail réellement terminé, les bornes de ressources et les comparaisons
+  équivalentes ; distingue défaut démontré et mesure indispensable indisponible.
+
 ### PR [#12 — Méthode et contrôles des revues de PR](https://github.com/COGEPFrance/skillforge/pull/12)
 
 - Cadre les dépôts, sources applicables et diffs complets depuis le merge-base
