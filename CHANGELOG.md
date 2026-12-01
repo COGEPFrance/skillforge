@@ -2,6 +2,14 @@
 
 ## Non publié
 
+### PR [#21 — Revue de compatibilité](https://github.com/COGEPFrance/skillforge/pull/21)
+
+- Cadre les combinaisons de versions réellement supportées et leurs preuves,
+  y compris consommateurs stricts, valeurs hors défaut et sémantique des contrats.
+- Vérifie coexistence, données historiques, migrations et reprise après nouvelles
+  écritures ; distingue rupture autorisée, régression et preuve indispensable absente.
+- Rend l’usage d’Arclith conditionnel au projet dans la référence commune.
+
 ### [Revue de sécurité](https://github.com/COGEPFrance/skillforge/pull/20)
 
 - Suit acteurs, frontières de confiance et droits jusqu'aux données/effets,

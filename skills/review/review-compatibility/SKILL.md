@@ -1,13 +1,13 @@
 ---
 name: review-compatibility
-description: "Examiner les transitions de versions et contrats affectés par le changement. Produire une revue spécialisée sans corriger les fichiers."
+description: "Examiner les contrats supportés et les transitions entre versions : consommateurs, coexistence, migrations et reprise. Produire une revue spécialisée sans corriger les fichiers."
 ---
 
 # review-compatibility
 
 ## Périmètre
 
-Examiner les transitions de versions et contrats affectés par le changement. Identifier les fichiers, contrats et preuves utiles ; ne pas élargir cette revue en audit général.
+Vérifier que le changement et son passage entre versions respectent les engagements du projet. Couvrir les consommateurs, formats et chemins supportés concernés ; ne pas transformer la revue en audit général des anciennes versions.
 
 ## Critères partagés
 
@@ -18,10 +18,11 @@ pour cadrer le dépôt, les sources et la comparaison, même en invocation seule
 
 ## Examen
 
-1. Identifier la révision examinée et la phase demandée : préliminaire ou finale.
-2. Identifier consommateurs et versions des API, événements, données et configurations modifiés.
-3. Examiner coexistence, migration, rejeu et retour arrière ; signaler les combinaisons non vérifiées.
-4. Utiliser les contrôles pertinents disponibles, dans un environnement de test isolé et autorisé, sans mutation de la production. Relier les constats à un emplacement et un effet ; séparer faits et hypothèses.
+1. Identifier la révision, la phase et les engagements applicables : contrats, versions supportées, politique de rupture/dépréciation, déploiement et reprise. Une intention de changement ne remplace pas un engagement de transition.
+2. Établir les combinaisons requises entre clients/serveurs, producteurs/consommateurs et lecteurs/rédacteurs, dans chaque sens pertinent. Inclure les données et messages déjà conservés. Justifier les combinaisons exclues depuis les règles du projet.
+3. Suivre les contrats jusqu’à leurs usages effectifs : formes acceptées/émises, erreurs et effets. Une signature ou un schéma identique ne garantit pas la même sémantique ; un ajout n’est pas automatiquement compatible.
+4. Examiner l’ordre réel de migration et de déploiement, la coexistence et les états partiels. Vérifier la reprise ou le retour arrière après les écritures de la nouvelle version, pas seulement sur les données initiales. Appliquer les [critères de transition](../../../references/compatibility.md).
+5. Relier les preuves à chaque combinaison nécessaire. Utiliser les contrôles locaux pertinents dans un environnement isolé autorisé ; préserver la production. Distinguer comportement observé, preuve statique et garantie d’un fournisseur non vérifiée.
 
 ## Valeurs acceptées
 
@@ -32,6 +33,6 @@ jusqu’à leur usage effectif, y compris le démarrage pour une configuration.
 
 ## Restitution
 
-Appliquer le [format de résultat](../../../workflows/review-result.md) : `PASS`, `FAIL` ou `BLOCKED`, preuves, limites et corrections attendues. Une preuve indispensable manquante ne vaut pas validation. Préciser les garanties reportées lors d’une revue préliminaire.
+Appliquer le [format de résultat](../../../workflows/review-result.md) : `PASS`, `FAIL` ou `BLOCKED`, preuves, limites et corrections attendues. Une rupture démontrée d’un contrat requis donne `FAIL`. Une rupture volontaire peut être acceptable si sa politique et sa transition sont respectées ; une note de migration seule ne prouve pas leur exécution. Une preuve indispensable manquante donne `BLOCKED`, sans transformer une combinaison explicitement hors support en exigence. Ne pas certifier une transition sur les seuls tests de la dernière version. Préciser les garanties reportées lors d’une revue préliminaire.
 
 Ne pas corriger le code ni lancer le prochain agent. Le workflow décide du passage suivant et applique la [boucle de correction](../../../workflows/correction-loop.md).
