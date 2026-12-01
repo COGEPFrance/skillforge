@@ -8,9 +8,10 @@
   distingue doubles, intégration réelle et preuves manquantes.
 - Précise isolation, ordre, nettoyage et attente asynchrone ; conserve les
   validations préliminaires sans certifier un comportement encore absent.
-- Applique les conventions de doubles et seuils du projet plutôt qu'une
-  interdiction universelle des fakes ou un seuil de couverture fixe. Aligne
-  les deux skills de production qui répétaient ces règles.
+- Conserve les décisions utilisateur existantes : mocks pour les nouveaux TU,
+  couverture minimale de 80 % avec 90 % visés, suite et job métier isolés en CI
+  et couverture métier séparée. Maintient la cohérence avec les producteurs,
+  le README et le journal des arbitrages, sans nouvel assouplissement de politique.
 
 ### PR [#12 — Méthode et contrôles des revues de PR](https://github.com/COGEPFrance/skillforge/pull/12)
 

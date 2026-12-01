@@ -79,13 +79,13 @@ mocks aux tests d’intégration ou de contrat.
   `assert_awaited...` pour les attentes contractuelles. Le composant testé et les
   données Pydantic restent réels. Injecter avant de recourir à `patch`, appliqué
   là où le symbole est utilisé ; configurer seulement le scénario nécessaire.
-- Suivre les conventions explicites du projet pour les doubles. Sans règle,
-  choisir mock, stub ou fake selon la garantie : double fidèle au contrat,
-  état indépendant et erreurs pertinentes, sans recopier la logique testée.
-  Un fake n'est pas un défaut par sa seule présence ; un mock ne démontre pas
-  le comportement du fournisseur. Les infrastructures réelles et leurs jeux
-  de données dédiés relèvent de l'intégration. Ne pas déclencher de migration
-  générale ni modifier la production pour adapter un double.
+- Pour les nouveaux TU, utiliser des mocks pour les dépendances simulées :
+  ne pas créer de fakes ni réutiliser ceux d’un helper existant. Les infrastructures
+  réelles et leurs jeux de données dédiés appartiennent au niveau d’intégration décrit
+  ci-dessous ; ils ne remplacent pas cette isolation. Un fake déjà présent hors
+  du périmètre modifié ne déclenche pas une migration générale. Lors de sa
+  conversion dans les TU concernés, préserver scénarios et garanties sans
+  modifier la production pour adapter le double.
 - Lire la définition d’une fixture avant réemploi, l’injecter par paramètre et
   garder un état indépendant par test (scope `function` pour les mocks, sauf
   isolation équivalente démontrée). Réglages communs dans la fixture, scénario
@@ -105,12 +105,10 @@ mocks aux tests d’intégration ou de contrat.
 
 ## Tests métier et intégration en CI
 
-Identifier les preuves des règles métier (use cases, invariants, calculs et
-validations des entités), sans base ni réseau pour les tests unitaires :
-composants métier et données réels, dépendances isolées. Suivre l'organisation
-et les exigences CI du projet ; distinguer suites ou jobs lorsque cela rend les
-preuves et échecs exploitables, sans imposer un job dédié à tout petit projet.
-Séparer les garanties des adaptateurs et de l'intégration entre composants réels.
+Isoler les règles métier (use cases, invariants, calculs et validations des
+entités) dans une suite et un job CI dédiés, sans base ni réseau : composants
+métier et données réels, dépendances mockées. Séparer les tests techniques des
+adaptateurs et les tests d’intégration qui vérifient des composants réels.
 Prioriser les règles métier sans reporter les garanties critiques d’un
 adaptateur, comme l’isolation des données ou les transactions.
 
@@ -121,9 +119,9 @@ production. Vérifier les contraintes et comportements du système réel.
 
 Les jobs peuvent s’exécuter en parallèle pour vérifier des artefacts déjà
 produits, avec les contrôles applicables requis avant fusion. Ce parallélisme CI
-n’autorise pas la production simultanée de code, tests et documentation. Distinguer
-les mesures métier et techniques lorsque leur agrégation masquerait des règles
-métier insuffisamment testées, selon les exigences du projet.
+n’autorise pas la production simultanée de code, tests et documentation. Mesurer
+et afficher la couverture métier séparément pour qu’une couverture technique
+élevée ne masque pas des règles métier insuffisamment testées.
 
 ## Contrôles d’architecture et couverture
 
@@ -143,11 +141,11 @@ style. Ne pas bannir tout import `pathlib`/`json` ou toute dataclass par une
 recherche textuelle aveugle : vérifier la responsabilité et le périmètre Python
 concernés, en conservant Pydantic pour les classes de données structurées.
 
-Appliquer les seuils, sources et exclusions explicitement définis par le projet,
-en vérifiant la mesure de la révision concernée. Sans seuil, ne pas inventer de
-minimum universel ni faire de l'absence de métrique un défaut en soi. Expliquer
-les exclusions porteuses de risques ; ne pas écarter automatiquement entités,
-DTO ou assemblage contenant des comportements. Tester les garanties
-significatives indépendamment du pourcentage : même 100 % de lignes exécutées
-ne prouve pas que les assertions détectent une régression. Suivre l'organisation
-du projet sans migration systématique vers un chemin de tests imposé.
+Conserver une couverture minimale de **80 %**, avec un objectif de **90 %**, sur
+le périmètre non exclu. Appliquer un seuil supérieur si le projet l’impose ; une
+configuration inférieure ne supprime pas l’objectif commun et son écart doit
+être signalé. Les exclusions doivent être explicites et justifiées ; ne pas
+exclure automatiquement entités, DTO ou assemblage porteurs de comportements.
+Tester les garanties significatives indépendamment du pourcentage. Suivre
+l’organisation du projet sans migration systématique vers un chemin de tests
+imposé.
