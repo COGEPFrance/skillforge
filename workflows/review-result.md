@@ -46,7 +46,8 @@ un artefact sans diff, donner l’emplacement précis dans l’état examiné.
 
 🟠 **Important — Titre court décrivant le défaut**
 
-Scénario déclencheur, problème démontré et impact concret ou invariant violé.
+Scénario déclencheur, promesse du contrat ou invariant violé, preuve du problème
+et impact concret.
 
 Correction attendue ou piste de résolution actionnable.
 ```

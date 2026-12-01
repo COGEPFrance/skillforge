@@ -20,6 +20,7 @@ mise en place du socle font partie du développement et de sa revue.
 | SRP, KISS, DRY, SOTA, typage et périmètre | [Qualité du code](code-quality.md) |
 | Entités, invariants et mutations | [Modèles métier](domain-models.md) |
 | Variations utiles, sources, validation et secrets | [Configuration](configuration.md) |
+| Point d’entrée, graphe effectif, parcours et cycle de vie | [Intégration du service](service-integration.md) |
 | Asynchronisme, contrats et acquittements | [Messages](messaging.md) |
 | Transactions, concurrence, migrations et publications | [Cohérence des données](data-consistency.md) |
 | Défaillances, état durable et reprise après crash | [Résilience](resilience.md) |

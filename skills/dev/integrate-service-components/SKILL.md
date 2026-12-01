@@ -11,6 +11,7 @@ Commencer par la [sélection des exigences communes](../../../references/quality
 
 - [architecture](../../../references/architecture.md)
 - [configuration](../../../references/configuration.md)
+- [assemblage, parcours et preuves](../../../references/service-integration.md)
 - [observability](../../../references/observability.md)
 - Si le brief retient Arclith : [profil et délégation](../../../references/profiles/python-arclith.md)
 
@@ -18,7 +19,7 @@ Commencer par la [sélection des exigences communes](../../../references/quality
 
 1. Vérifier les composants, contrats et revues nécessaires puis identifier les implémentations réellement à assembler.
 2. Relier dépendances et configuration validée au point d’assemblage du projet, hors métier. Pour un registre, utiliser une initialisation explicite ou celle du framework ; ne pas dépendre d’effets de bord d’imports.
-3. Vérifier démarrage, cycle de vie et un chemin représentatif ; si le choix d’un handler dépend d’une configuration, vérifier sa couverture et le refus explicite d’un type inconnu. Ne pas réimplémenter les composants pour les relier.
+3. Vérifier le point d’entrée réellement livré, les instances utilisées et un chemin représentatif jusqu’à ses effets. Examiner le cycle de vie des ressources et chemins d’initialisation affectés ou rendus directement pertinents, y compris arrêt normal et nettoyage après démarrage partiellement échoué ; si le choix d’un handler dépend d’une configuration, vérifier sa couverture et le refus explicite d’un type inconnu. Ne pas réimplémenter les composants pour les relier.
 
 ## Résultat et passage de relais
 
