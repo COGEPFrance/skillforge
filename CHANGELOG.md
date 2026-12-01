@@ -2,7 +2,7 @@
 
 ## Non publié
 
-### Revue de sécurité
+### [Revue de sécurité](https://github.com/COGEPFrance/skillforge/pull/20)
 
 - Suit acteurs, frontières de confiance et droits jusqu'aux données/effets,
   avec refus, chemins secondaires et erreurs du mécanisme de contrôle.
