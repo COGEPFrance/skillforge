@@ -2,6 +2,16 @@
 
 ## Non publié
 
+### [Revue de sécurité](https://github.com/COGEPFrance/skillforge/pull/20)
+
+- Suit acteurs, frontières de confiance et droits jusqu'aux données/effets,
+  avec refus, chemins secondaires et erreurs du mécanisme de contrôle.
+- Distingue validation, protection des usages sensibles, exposition et privilèges.
+- Autorise la variation des entrées synthétiques pour les contrôles négatifs,
+  sans modifier les sources examinées ni la production.
+- Contextualise dépendances et preuves ; conditionne Arclith au projet et
+  conserve des verdicts limités au périmètre, sans exploitation destructive requise.
+
 ### PR [#19 — Revue et production de l’observabilité](https://github.com/COGEPFrance/skillforge/pull/19)
 
 - Relie questions d'exploitation, câblage réel et justesse des signaux ; précise
