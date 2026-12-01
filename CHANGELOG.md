@@ -2,6 +2,20 @@
 
 ## Non publié
 
+### PR [#13 — Review du code local](https://github.com/COGEPFrance/skillforge/pull/13)
+
+- Précise correction locale, états partagés, erreurs et asynchronisme ; conserve
+  la méthode commune et les frontières avec les reviewers spécialisés.
+- Renforce petites fonctions, responsabilité unique, entrées/sorties limitées
+  et mutualisation d’un même traitement, y compris avant toute divergence.
+- Autorise les spécialisations par héritage ou dérivation lorsque le contrat
+  commun tient ; évite l’héritage imposé et les objets fourre-tout.
+- Explicite la condition sémantique et le périmètre autorisé de mutualisation ;
+  distingue revue de changement et revue de projet dans la méthode commune.
+- Délègue les champs des constats au format partagé de résultat et de commentaire.
+- Accompagne ces critères de neuf cas dans le dépôt de tests, dont des fonctions
+  correctes à l’exécution mais insuffisamment découpées ou inutilement dupliquées.
+
 ### PR [#11 — Contrats et composants](https://github.com/COGEPFrance/skillforge/pull/11)
 
 - Précise les responsabilités des reviews lib, modèles métier, ports, use cases
