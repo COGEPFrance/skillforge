@@ -10,6 +10,12 @@ ni remplacer le [parcours de sélection des revues](../workflows/review-sequence
   le répertoire courant n’est pas nécessairement la cible. Rechercher d’abord
   les clones dans les emplacements déclarés par l’environnement, puis dans les
   racines de travail disponibles. Ne pas modifier un checkout pour le localiser.
+- Préciser le périmètre demandé : changement ou projet. Pour un changement,
+  garder la dette indépendante hors des constats et du verdict ; la mentionner
+  hors périmètre seulement si elle est indispensable à la compréhension, sans
+  demander sa correction dans la PR. Pour une revue de projet, inclure les
+  défauts existants dans le périmètre annoncé ; ne pas présenter une revue
+  partielle comme un audit exhaustif.
 - Lire les instructions du dépôt, les briefs projet et technique, les critères
   d’acceptation et les contrats applicables. Identifier la source et la version
   des règles utilisées ; signaler une source indisponible sans présenter une
@@ -27,8 +33,9 @@ ni remplacer le [parcours de sélection des revues](../workflows/review-sequence
 - Partir du comportement attendu, des invariants et des erreurs prévues. Lire
   le diff et assez de contexte, d’appels, de contrats et de tests pour suivre le
   chemin qui déclenche le problème, dans le dépôt et le périmètre retenus.
-- Relier chaque défaut au changement : introduit par lui ou rendu directement
-  pertinent par lui. Ne pas transformer la revue en inventaire de dette ancienne.
+- Pour une revue de changement, relier chaque défaut au changement : introduit
+  par lui ou rendu directement pertinent par lui. Ne pas transformer cette revue
+  en inventaire de dette ancienne.
 - Établir un scénario déclencheur, l’effet observable ou l’invariant violé et une
   correction actionnable. Distinguer défaut démontré, hypothèse à confirmer et
   préférence de style ; une préférence seule ne justifie pas un constat.

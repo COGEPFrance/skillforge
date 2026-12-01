@@ -10,6 +10,9 @@
   et mutualisation d’un même traitement, y compris avant toute divergence.
 - Autorise les spécialisations par héritage ou dérivation lorsque le contrat
   commun tient ; évite l’héritage imposé et les objets fourre-tout.
+- Explicite la condition sémantique et le périmètre autorisé de mutualisation ;
+  distingue revue de changement et revue de projet dans la méthode commune.
+- Délègue les champs des constats au format partagé de résultat et de commentaire.
 - Accompagne ces critères de neuf cas dans le dépôt de tests, dont des fonctions
   correctes à l’exécution mais insuffisamment découpées ou inutilement dupliquées.
 

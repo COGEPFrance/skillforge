@@ -2,7 +2,7 @@
 
 - SRP : chaque composant et chaque fonction ont une responsabilité et une raison principale de changer ; privilégier les petites fonctions faciles à comprendre, maintenir et tester.
 - KISS : choisir la solution la plus simple qui satisfait le besoin et ses contraintes.
-- DRY : ne pas dupliquer un même traitement ; le mutualiser dans une fonction ou un composant adapté. Identifier son sens et son contrat avant de traiter une ressemblance comme une duplication.
+- DRY : mutualiser un même concept ou une même règle métier ou technique lorsque son sens, son contrat et ses évolutions sont communs, dans une fonction ou un composant adapté et dans le périmètre autorisé. Une implémentation similaire de règles indépendantes ne suffit pas à justifier une mutualisation.
 - SOTA signifie pratiques maintenues, éprouvées et adaptées au besoin, sans recherche systématique de nouveauté.
 - Définir des entrées, sorties et erreurs explicitement typées ; isoler les formats externes aux frontières.
 - Produire des erreurs actionnables, sans masquer un échec en faux succès. Ne pas ajouter d’abstraction ou de dépendance sans besoin identifié.
@@ -10,7 +10,7 @@
 
 ## Vérification
 
-Utiliser les outils statiques et conventions effectivement configurés dans le projet. Relier tout constat à un effet concret sur le changement, sans imposer une refonte hors périmètre.
+Utiliser les outils statiques et conventions effectivement configurés dans le projet. Relier tout constat à un effet concret dans le périmètre examiné, sans imposer une refonte hors périmètre.
 
 ## Fonctions, responsabilités et mutualisation
 
@@ -23,10 +23,15 @@ Utiliser les outils statiques et conventions effectivement configurés dans le p
   Séparer les intentions indépendantes ; regrouper des données qui portent un
   même concept dans un contrat typé adapté. Ne pas masquer une API trop large
   dans un dictionnaire, une liste de paramètres ou un objet fourre-tout.
-- Rechercher les autres occurrences d’un même traitement et les remplacer par
-  une capacité commune. Montrer le traitement répété et les points où une même
-  évolution doit être reportée ; une divergence déjà produite n’est pas requise
-  pour constater une duplication inutile.
+- Rechercher les autres occurrences pour établir si elles portent le même
+  concept ou la même règle, avec un contrat et des évolutions communs. Mutualiser
+  uniquement ces occurrences dans le périmètre autorisé. Les occurrences utiles
+  à la compréhension mais hors périmètre n’imposent pas leur remplacement ;
+  un refactoring indépendant suit le [parcours dédié](../workflows/refactoring-scope.md).
+  En revue de changement, traiter la dette indépendante selon la
+  [méthode commune](review-method.md), hors des constats et du verdict.
+  Montrer les points où une même évolution doit être reportée ; une divergence
+  déjà produite n’est pas requise pour constater une duplication inutile.
 - Pour des variantes d’un traitement commun, factoriser la partie partagée et
   isoler la variation. Héritage ou dérivation conviennent lorsqu’une abstraction
   et un contrat communs sont réellement respectés ; une fonction paramétrée ou
