@@ -8,6 +8,9 @@
   contexte concurrent, exposition, cardinalité et échantillonnage.
 - Distingue émission, export et consultation ; respecte les dépendances
   optionnelles et conditionne Arclith au projet dans les deux skills.
+- Précise le niveau de preuve dès la description de l’instrumentation ; autorise
+  l’inspection en lecture seule d’artefacts existants autorisés avec restitutions
+  expurgées, tout en réservant les scénarios exécutés aux données synthétiques.
 - Aligne instrument-service sur ces garanties et sur les preuves réellement
   disponibles, sans imposer les trois types de signaux ou une chaîne distante.
 

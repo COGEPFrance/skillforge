@@ -1,6 +1,6 @@
 ---
 name: instrument-service
-description: "Instrumenter un service selon ses questions d'exploitation, avec des signaux justes, corrélés et consultables dans le périmètre autorisé."
+description: "Instrumenter un service selon ses questions d'exploitation, avec des signaux justes et corrélés, observables au niveau de preuve demandé dans le périmètre autorisé."
 ---
 
 # instrument-service
