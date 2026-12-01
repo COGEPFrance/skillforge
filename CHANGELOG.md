@@ -2,6 +2,15 @@
 
 ## Non publié
 
+### Revue et production de l'observabilité
+
+- Relie questions d'exploitation, câblage réel et justesse des signaux ; précise
+  contexte concurrent, exposition, cardinalité et échantillonnage.
+- Distingue émission, export et consultation ; respecte les dépendances
+  optionnelles et conditionne Arclith au projet dans les deux skills.
+- Aligne instrument-service sur ces garanties et sur les preuves réellement
+  disponibles, sans imposer les trois types de signaux ou une chaîne distante.
+
 ### PR [#12 — Méthode et contrôles des revues de PR](https://github.com/COGEPFrance/skillforge/pull/12)
 
 - Cadre les dépôts, sources applicables et diffs complets depuis le merge-base
