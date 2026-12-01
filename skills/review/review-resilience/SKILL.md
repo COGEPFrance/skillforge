@@ -46,12 +46,15 @@ pertinentes pour ses effets durables, réservations et entrelacements.
 
 Distinguer exception injectée, connexion coupée, processus tué, redémarrage
 applicatif et redémarrage d'infrastructure. Pour valider une reprise après crash
-de processus, rechercher une interruption réelle puis un nouveau processus
-utilisant uniquement l'état durable. Ne pas transformer une garantie locale ou
-un arrêt propre en preuve de résistance à une panne plus large.
+de processus, vérifier l'interruption réelle d'un enfant temporaire créé par
+le test, puis la reprise dans un nouveau processus utilisant uniquement l'état
+durable. Ne pas transformer une garantie locale ou un arrêt propre en preuve
+de résistance à une panne plus large.
 
-Les contrôles de crash portent uniquement sur des ressources de test autorisées,
-avec périmètre et nettoyage maîtrisés. Une sonde locale ne certifie pas une
+Pour toute sonde de crash, appliquer les [conditions d’interruption et de nettoyage](../../../references/resilience.md#preuves-attendues) :
+enfant créé par le contrôle en cours, identité conservée et vérifiée avant tout
+signal, timeouts et nettoyage bornés. Aucun signal à un processus préexistant,
+partagé, distant ou de production. Une sonde locale ne certifie pas une
 coupure électrique ou le comportement d'un fournisseur distant absent.
 
 Signaler immédiatement les défauts établis aux frontières de messaging et

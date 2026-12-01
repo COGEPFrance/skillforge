@@ -67,11 +67,22 @@ son état final. Distinguer logique avec horloge/double, panne SQL réelle,
 interruption de processus enfant, coupure réseau et panne d'infrastructure.
 Un test de retry ou une exception dans un hook ne prouve pas un crash processus.
 
-Pour une reprise après crash de processus, interrompre réellement un processus
-de test autorisé, en lancer un nouveau et observer uniquement l'état durable
-partagé ; vérifier effets complets, travaux repris, pertes et doublons. Le
-contrôle doit être reproductible, borné et nettoyer ses propres ressources.
-L'arrêt propre peut être testé séparément sans remplacer ce scénario.
+Pour une reprise après crash de processus, créer un processus enfant temporaire
+dédié au contrôle en cours et l'interrompre réellement au point choisi. Conserver
+sa référence de création et son identité, puis vérifier avant toute interruption
+qu'il s'agit toujours de cet enfant vivant. Un PID seul, un nom ou une recherche
+globale de processus ne suffit pas à établir cette identité ; si elle ne peut
+pas être établie, ne pas envoyer de signal. Interdire tout signal à un processus
+préexistant, partagé, distant ou de production, même présenté comme un processus
+de test.
+
+Définir des timeouts pour la synchronisation, l'attente de fin, le redémarrage
+et le nettoyage. Borner le nettoyage aux processus et ressources temporaires
+créés par ce contrôle, vérifier leur libération et rapporter tout échec sans
+élargir les cibles ni attendre indéfiniment. Après l'arrêt confirmé de l'enfant,
+lancer un nouveau processus utilisant uniquement l'état durable partagé, sans
+transfert d'état mémoire ; vérifier effets complets, travaux repris, pertes et
+doublons. L'arrêt propre peut être testé séparément sans remplacer ce scénario.
 
 N'exiger cette preuve que pour la garantie qui en dépend. Une simulation locale
 ne valide pas le fournisseur distant ; une preuve indispensable manquante bloque

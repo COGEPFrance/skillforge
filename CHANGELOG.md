@@ -8,6 +8,12 @@
 - Examine découverte et récupération après arrêt, checkpoints, capacité et abandon.
 - Distingue injection d'erreur, interruption réelle de processus et panne
   d'infrastructure ; adapte les exigences au contrat sans imposer de pattern.
+- Réserve l’interruption réelle à un enfant temporaire créé par le test, avec
+  identité vérifiée, timeouts et nettoyage borné ; exclut les processus préexistants,
+  partagés, distants et de production.
+- Aligne le skill de test de reprise : injection d’erreur pour les garanties
+  locales, crash réel et nouveau processus sur le seul état durable pour la
+  reprise de processus.
 
 ### PR [#12 — Méthode et contrôles des revues de PR](https://github.com/COGEPFrance/skillforge/pull/12)
 
