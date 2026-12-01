@@ -2,6 +2,18 @@
 
 ## Non publié
 
+### PR [#17 — Revue de cohérence des données](https://github.com/COGEPFrance/skillforge/pull/17)
+
+- Part des invariants, sources de vérité et garanties immédiates ou différées.
+- Suit représentations, transactions effectives, concurrence et propriété des
+  réservations ; précise résultats ambigus, rejeux, migrations et convergence.
+- Conditionne la coexistence des versions à la stratégie supportée, sans
+  dispenser de vérifier les données existantes lors d’un arrêt coordonné.
+- Décrit les résultats ambigus par l’absence de réponse certaine après envoi,
+  indépendamment d’un langage ou d’un type d’exception.
+- Adapte les preuves au moteur et à la configuration sans imposer de pattern,
+  et coordonne les revues voisines sans reporter les défauts établis.
+
 ### PR [#16 — Revue des échanges de messages](https://github.com/COGEPFrance/skillforge/pull/16)
 
 - Suit le parcours réellement câblé, distingue publication, livraison et effet
