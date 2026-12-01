@@ -2,6 +2,15 @@
 
 ## Non publié
 
+### PR [#23 — Revue de documentation](https://github.com/COGEPFrance/skillforge/pull/23)
+
+- Vérifie le parcours du lecteur, les prérequis, commandes, résultats et renvois
+  utiles, avec sources et versions applicables.
+- Distingue contrat proposé, exemple non exécuté et procédure vérifiée ; conserve
+  les historiques utiles et proportionne les verdicts aux effets démontrés.
+- Précise les contrôles autorisés des procédures sensibles dans la référence
+  commune aux skills de rédaction et de revue.
+
 ### PR [#22 — Revue de performance](https://github.com/COGEPFrance/skillforge/pull/22)
 
 - Cadre charge, engagements et preuves proportionnées, sans benchmark obligatoire
