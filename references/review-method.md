@@ -3,6 +3,7 @@
 Appliquer cette méthode avant les critères spécialisés, y compris lorsqu’un
 skill de revue est invoqué seul. Elle cadre l’analyse sans élargir son périmètre
 ni remplacer le [parcours de sélection des revues](../workflows/review-sequences.md).
+Ne pas créer une couche ou un composant uniquement pour satisfaire ce parcours.
 
 ## Dépôt, sources et comparaison
 
@@ -19,7 +20,11 @@ ni remplacer le [parcours de sélection des revues](../workflows/review-sequence
 - Lire les instructions du dépôt, les briefs projet et technique, les critères
   d’acceptation et les contrats applicables. Identifier la source et la version
   des règles utilisées ; signaler une source indisponible sans présenter une
-  copie locale comme nécessairement à jour.
+  copie locale comme nécessairement à jour. Distinguer promesses explicites,
+  comportements observés et hypothèses : une implémentation existante ne suffit
+  pas à définir le contrat attendu. L’absence de documentation ne bloque pas
+  automatiquement ; limiter les garanties aux preuves disponibles et signaler
+  une décision indispensable manquante selon le format commun.
 - Pour une PR ou une branche, identifier les révisions source et cible depuis
   la demande ou les métadonnées de PR. Examiner tout le diff depuis leur
   merge-base jusqu’à la révision source, pas seulement le dernier commit. Si la
