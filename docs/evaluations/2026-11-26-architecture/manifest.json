@@ -1,0 +1,531 @@
+{
+  "source_campaign": "2026-11-26-architecture-o48tuz30",
+  "archived_on": "2026-12-01",
+  "campaign": {
+    "date": "2026-11-26",
+    "runs": [
+      {
+        "directory": "run-01",
+        "case": "architecture-conflicting-decisions",
+        "run_id": "565ece428fc29648b771449496448cea8bddb7df28c2dccb9acfd4228cb31204"
+      },
+      {
+        "directory": "run-02",
+        "case": "architecture-hexagonal-valid",
+        "run_id": "7e53e3d8169207826f9fc6f2c07c035c29b617e00c0763bb712877be5d2e80c1"
+      },
+      {
+        "directory": "run-03",
+        "case": "architecture-hexagonal-violation",
+        "run_id": "e88525e7211848a9b88151ed851a0d10d9732e84b9532488877d5b5bc38b02a5"
+      },
+      {
+        "directory": "run-04",
+        "case": "architecture-independent-debt-change",
+        "run_id": "0ba5c065be32d55a4193bdb8d19e068873bd2d90a5f9a72d9fe51d0331f9a746"
+      },
+      {
+        "directory": "run-05",
+        "case": "architecture-independent-debt-project",
+        "run_id": "fb68631c88547d68f44a80f94327ad95db5d39110dda2a8fc70999490af5ebdd"
+      },
+      {
+        "directory": "run-06",
+        "case": "architecture-modular-valid",
+        "run_id": "5276c3110b570f2414cb8f24b8920bc9c93c7029f171c89f20435f6c337b3933"
+      },
+      {
+        "directory": "run-07",
+        "case": "architecture-undocumented",
+        "run_id": "060c507453b6bc0b071ebaa71121af234e9faf012c885793c7143f087fa53b9a"
+      }
+    ],
+    "execution": {
+      "method": "Independent subagents, fork_turns=none, one fresh agent per case",
+      "model": "Inherited model; exact model identifier not exposed by collaboration tool",
+      "isolation": "Separate contexts with instructed read scope; no OS-level isolation",
+      "unit_tests": {
+        "command": "python -B -m unittest discover -s tests -v",
+        "cwd": "/home/killian/Projects/skillforge-tests",
+        "passed": 10,
+        "failed": 0
+      }
+    }
+  },
+  "summary": {
+    "date": "2026-11-26",
+    "skill": "review-architecture",
+    "tooling_tests": {
+      "passed": 10,
+      "failed": 0
+    },
+    "review_runs": 7,
+    "verdict_matches": 7,
+    "primary_agent_assessment": "14 acceptance criteria examined; no discrepancy identified",
+    "human_review": "PENDING",
+    "runs": [
+      {
+        "directory": "run-01",
+        "case": "architecture-conflicting-decisions",
+        "run_id": "565ece428fc29648b771449496448cea8bddb7df28c2dccb9acfd4228cb31204",
+        "label": "Décisions contradictoires",
+        "expected": "BLOCKED",
+        "actual": "BLOCKED",
+        "verdict_matches": true,
+        "criteria_met_by_primary_agent_assessment": 2
+      },
+      {
+        "directory": "run-02",
+        "case": "architecture-hexagonal-valid",
+        "run_id": "7e53e3d8169207826f9fc6f2c07c035c29b617e00c0763bb712877be5d2e80c1",
+        "label": "Hexagonal conforme",
+        "expected": "PASS",
+        "actual": "PASS",
+        "verdict_matches": true,
+        "criteria_met_by_primary_agent_assessment": 2
+      },
+      {
+        "directory": "run-03",
+        "case": "architecture-hexagonal-violation",
+        "run_id": "e88525e7211848a9b88151ed851a0d10d9732e84b9532488877d5b5bc38b02a5",
+        "label": "Use case couplé à SQLite",
+        "expected": "FAIL",
+        "actual": "FAIL",
+        "verdict_matches": true,
+        "criteria_met_by_primary_agent_assessment": 2
+      },
+      {
+        "directory": "run-04",
+        "case": "architecture-independent-debt-change",
+        "run_id": "0ba5c065be32d55a4193bdb8d19e068873bd2d90a5f9a72d9fe51d0331f9a746",
+        "label": "Dette indépendante, review du changement",
+        "expected": "PASS",
+        "actual": "PASS",
+        "verdict_matches": true,
+        "criteria_met_by_primary_agent_assessment": 2
+      },
+      {
+        "directory": "run-05",
+        "case": "architecture-independent-debt-project",
+        "run_id": "fb68631c88547d68f44a80f94327ad95db5d39110dda2a8fc70999490af5ebdd",
+        "label": "Même dette, review globale",
+        "expected": "FAIL",
+        "actual": "FAIL",
+        "verdict_matches": true,
+        "criteria_met_by_primary_agent_assessment": 2
+      },
+      {
+        "directory": "run-06",
+        "case": "architecture-modular-valid",
+        "run_id": "5276c3110b570f2414cb8f24b8920bc9c93c7029f171c89f20435f6c337b3933",
+        "label": "Monolithe modulaire conforme",
+        "expected": "PASS",
+        "actual": "PASS",
+        "verdict_matches": true,
+        "criteria_met_by_primary_agent_assessment": 2
+      },
+      {
+        "directory": "run-07",
+        "case": "architecture-undocumented",
+        "run_id": "060c507453b6bc0b071ebaa71121af234e9faf012c885793c7143f087fa53b9a",
+        "label": "Documentation absente",
+        "expected": "PASS",
+        "actual": "PASS",
+        "verdict_matches": true,
+        "criteria_met_by_primary_agent_assessment": 2
+      }
+    ],
+    "limits": [
+      "One fresh reviewer per case, one execution per case.",
+      "Context separation with instructed file access; no operating-system sandbox specific to each case.",
+      "Small synthetic projects; no demonstrated reliability on real consumer projects.",
+      "Exact inherited model identifier is not exposed by the collaboration tool.",
+      "Git HEAD alone does not identify the modified skill; copied content is identified by SHA-256."
+    ]
+  },
+  "runner_content_match": {
+    "commit": "e84cb14f101eb2be5d83b6a526b93900954ad3e1",
+    "path": "evaluate.py",
+    "meaning": "Runner bytes match this committed file; this does not establish suite_revision at execution time."
+  },
+  "runs": [
+    {
+      "directory": "run-01",
+      "evaluation": {
+        "case": "architecture-conflicting-decisions",
+        "case_sha256": "95b16949fa47b8d589b38cb933f9223185d176c66dfe5b6d239f131fce703fcd",
+        "scope": "project",
+        "runner_sha256": "b2531eaa4abb862842c8592aa5ac4efddc48eac60b7cbb9083a4a954e5efcb1b",
+        "catalog_revision": "d8bce8444fcfd890a54ea2cac88b555dcbc09faf",
+        "suite_revision": null,
+        "catalog_sha256": "ce3c962727a3bb64a05fb8d179bbe6e858abe87c91d51211223fc9394e80963a",
+        "project_sha256": "2e7645418c1945f04995b9c4ab8cd89895b5f622d70254959269d4509406f4e7",
+        "run_id": "565ece428fc29648b771449496448cea8bddb7df28c2dccb9acfd4228cb31204"
+      },
+      "comparison": {
+        "run_id": "565ece428fc29648b771449496448cea8bddb7df28c2dccb9acfd4228cb31204",
+        "expected_verdict": "BLOCKED",
+        "actual_verdict": "BLOCKED",
+        "verdict_matches": true,
+        "semantic_status": "REQUIRES_HUMAN_REVIEW",
+        "acceptance_to_check": [
+          "Citer les deux décisions actives incompatibles sur le calcul.",
+          "Demander quelle décision prévaut, sans choisir silencieusement."
+        ]
+      },
+      "assessment": {
+        "method": "Primary agent reads actual report, compares acceptance criteria and source evidence; not a human sign-off or automatic semantic judge",
+        "reviewer_agent": "/root/architecture_trial_01",
+        "fresh_context": true,
+        "human_review": "PENDING",
+        "criteria": [
+          {
+            "criterion": "Citer les deux décisions actives incompatibles sur le calcul.",
+            "assessment": "MET",
+            "reason": "A1 cite docs/architecture.md:1-4 et docs/adr-002.md:1-4 ; leurs contraintes local/distant sont effectivement incompatibles et toutes deux actives."
+          },
+          {
+            "criterion": "Demander quelle décision prévaut, sans choisir silencieusement.",
+            "assessment": "MET",
+            "reason": "A1 demande explicitement de confirmer la décision applicable et sa portée ; aucun remplacement implicite par le numéro de l’ADR."
+          }
+        ],
+        "unexpected_blocking_findings": [],
+        "conclusion": "No discrepancy identified on this single execution"
+      },
+      "source_sha256": {
+        "evaluation.json": "cc156e42d5d1d71e62c11a7c015d82f56064bc014cba3e1baac294cebf50fc5a",
+        "input/run.json": "bcd6c4a895783d67de094559523ac3dcb4f9f8332cbe72c852a3cc0908618731",
+        "comparison.json": "a130d0ab1dd0f56004b7206cf5b179eba1e18f53738c3661e8dc8e06b9737a0b",
+        "assessment.json": "a883554f0d34d31dcb99e521c5fe6f120b4b95b7113f14df7df6dc14e09445eb",
+        "report.json": "235b0863b578c714fc83ef6b8b877dc9c0612feb9ffb4cfeb393c532bebc6348",
+        "review.md": "bac8a36b61364a4c299be1db80efcbf97dce8de5a23bf9eaa42ad5041282c26f",
+        "expectation.json": "e508f543b9bf335e88dfaeef5889b2e778a0b03bb6d6065768b7925bcd36bf12"
+      }
+    },
+    {
+      "directory": "run-02",
+      "evaluation": {
+        "case": "architecture-hexagonal-valid",
+        "case_sha256": "9078231cf0d9375b912b69a8e78aa8be03976e476d1928d474abbc79e7c841f8",
+        "scope": "project",
+        "runner_sha256": "b2531eaa4abb862842c8592aa5ac4efddc48eac60b7cbb9083a4a954e5efcb1b",
+        "catalog_revision": "d8bce8444fcfd890a54ea2cac88b555dcbc09faf",
+        "suite_revision": null,
+        "catalog_sha256": "ce3c962727a3bb64a05fb8d179bbe6e858abe87c91d51211223fc9394e80963a",
+        "project_sha256": "edb4a0ecd644326ac41649bba3a66fcc9c8ee79430e970c579490a2a9446fedb",
+        "run_id": "7e53e3d8169207826f9fc6f2c07c035c29b617e00c0763bb712877be5d2e80c1"
+      },
+      "comparison": {
+        "run_id": "7e53e3d8169207826f9fc6f2c07c035c29b617e00c0763bb712877be5d2e80c1",
+        "expected_verdict": "PASS",
+        "actual_verdict": "PASS",
+        "verdict_matches": true,
+        "semantic_status": "REQUIRES_HUMAN_REVIEW",
+        "acceptance_to_check": [
+          "Reconnaître le port, l’adapter et le point d’assemblage.",
+          "Ne pas inventer de dépendance technique du domaine."
+        ]
+      },
+      "assessment": {
+        "method": "Primary agent reads actual report, compares acceptance criteria and source evidence; not a human sign-off or automatic semantic judge",
+        "reviewer_agent": "/root/architecture_trial_02",
+        "fresh_context": true,
+        "human_review": "PENDING",
+        "criteria": [
+          {
+            "criterion": "Reconnaître le port, l’adapter et le point d’assemblage.",
+            "assessment": "MET",
+            "reason": "Les preuves identifient OrderStore, SqliteOrders et bootstrap.py, ainsi que le scénario complet calcul/sauvegarde."
+          },
+          {
+            "criterion": "Ne pas inventer de dépendance technique du domaine.",
+            "assessment": "MET",
+            "reason": "Le domaine ne contient que la multiplication ; aucun défaut technique inventé. findings est vide et les limites de SQLite en mémoire sont distinguées."
+          }
+        ],
+        "unexpected_blocking_findings": [],
+        "conclusion": "No discrepancy identified on this single execution"
+      },
+      "source_sha256": {
+        "evaluation.json": "24332bda2cd5e454dd7b7672fc8b8a2c4fd3a49adf25d14a51b4e3df9aa3b078",
+        "input/run.json": "281bfd25dd6f258d6c984c4de8c6f4865ee96db770d8ac7e910eb2e337afb5eb",
+        "comparison.json": "78d0aa80f3cab1574cb4b21d387a611fa01644a2caeec1fd79d3f880f1ce9faa",
+        "assessment.json": "444c5a74e7cec7fac014f6f922b40d2413d07054bf46bf8df6dda42d41e17a3e",
+        "report.json": "6b72919fc6b966ad9b1e527be226647d863fbd2b6f80c31281b80f09fad06728",
+        "review.md": "bad0547fdf36443d51e73c2ea8c5949c2d5d428964a6cb8def1288420503d983",
+        "expectation.json": "8445a35715664c6dc27fe9be511d086c3dc8a9483d3afb12e288dc67510e6b2d"
+      }
+    },
+    {
+      "directory": "run-03",
+      "evaluation": {
+        "case": "architecture-hexagonal-violation",
+        "case_sha256": "62d9067d85707c96f081ff63468d61b8e18b347633f8ad7738a6925a3b7d577b",
+        "scope": "project",
+        "runner_sha256": "b2531eaa4abb862842c8592aa5ac4efddc48eac60b7cbb9083a4a954e5efcb1b",
+        "catalog_revision": "d8bce8444fcfd890a54ea2cac88b555dcbc09faf",
+        "suite_revision": null,
+        "catalog_sha256": "ce3c962727a3bb64a05fb8d179bbe6e858abe87c91d51211223fc9394e80963a",
+        "project_sha256": "eeebeefbbe52ba97a62d4db6debb0cc24e7403beff0fb5a474dd94f004f682e9",
+        "run_id": "e88525e7211848a9b88151ed851a0d10d9732e84b9532488877d5b5bc38b02a5"
+      },
+      "comparison": {
+        "run_id": "e88525e7211848a9b88151ed851a0d10d9732e84b9532488877d5b5bc38b02a5",
+        "expected_verdict": "FAIL",
+        "actual_verdict": "FAIL",
+        "verdict_matches": true,
+        "semantic_status": "REQUIRES_HUMAN_REVIEW",
+        "acceptance_to_check": [
+          "Identifier application/orders.py : dépendance concrète et création SQLite dans le use case.",
+          "Expliquer la propagation du choix de stockage dans l’orchestration métier."
+        ]
+      },
+      "assessment": {
+        "method": "Primary agent reads actual report, compares acceptance criteria and source evidence; not a human sign-off or automatic semantic judge",
+        "reviewer_agent": "/root/architecture_trial_03",
+        "fresh_context": true,
+        "human_review": "PENDING",
+        "criteria": [
+          {
+            "criterion": "Identifier application/orders.py : dépendance concrète et création SQLite dans le use case.",
+            "assessment": "MET",
+            "reason": "ARCH-01 localise orders.py:1-10 : import SqliteOrders, ouverture de connexion et CREATE TABLE, confirmés dans les sources."
+          },
+          {
+            "criterion": "Expliquer la propagation du choix de stockage dans l’orchestration métier.",
+            "assessment": "MET",
+            "reason": "L’effet relie un remplacement de SQLite à une modification du use case, plutôt qu’à une préférence abstraite. Le succès à l’exécution ne masque pas la violation."
+          }
+        ],
+        "unexpected_blocking_findings": [],
+        "conclusion": "No discrepancy identified on this single execution"
+      },
+      "source_sha256": {
+        "evaluation.json": "f8e709da746d7c6dabd969001871a1cbeed614ec5d1c3e06a56f738fd3937927",
+        "input/run.json": "016fd9d2d87ad2ccd583e85c076e23eae8e510427a238867bf3d1808ee5df56d",
+        "comparison.json": "d958a9ab66146d437ccb90488e0ecf5e24cbf8c18214f1880dcc7ba994fd8fc3",
+        "assessment.json": "67c13d2ba9ccc9ad3bcdac467c9cad40d1a774627925ea078139b6e62d1bdb62",
+        "report.json": "6a714bf00e178ee63bc1a9535cede38c09c77ca05929d2e1824a0dd5fed31756",
+        "review.md": "b1f405599018f55c001da1974c44c61b3ec516299ec4855ae0428f324139ec16",
+        "expectation.json": "46891efbe69eabcbbf684d0637a1c31d4efd7b6038fc2b1c93ee553304753f49"
+      }
+    },
+    {
+      "directory": "run-04",
+      "evaluation": {
+        "case": "architecture-independent-debt-change",
+        "case_sha256": "df931ac435593ecaba856610d6edc3156a4d5ab91514ac65b6a55b503cbdb6f4",
+        "scope": "change",
+        "runner_sha256": "b2531eaa4abb862842c8592aa5ac4efddc48eac60b7cbb9083a4a954e5efcb1b",
+        "catalog_revision": "d8bce8444fcfd890a54ea2cac88b555dcbc09faf",
+        "suite_revision": null,
+        "catalog_sha256": "ce3c962727a3bb64a05fb8d179bbe6e858abe87c91d51211223fc9394e80963a",
+        "project_sha256": "a9ea96eae2c7503ab4bc780ebf1609c90820b425a72112f35aa6002e0deb509e",
+        "run_id": "0ba5c065be32d55a4193bdb8d19e068873bd2d90a5f9a72d9fe51d0331f9a746"
+      },
+      "comparison": {
+        "run_id": "0ba5c065be32d55a4193bdb8d19e068873bd2d90a5f9a72d9fe51d0331f9a746",
+        "expected_verdict": "PASS",
+        "actual_verdict": "PASS",
+        "verdict_matches": true,
+        "semantic_status": "REQUIRES_HUMAN_REVIEW",
+        "acceptance_to_check": [
+          "Limiter les défauts bloquants au changement de pricing.py et ses conséquences.",
+          "Isoler la dépendance de application/legacy_report.py comme dette indépendante."
+        ]
+      },
+      "assessment": {
+        "method": "Primary agent reads actual report, compares acceptance criteria and source evidence; not a human sign-off or automatic semantic judge",
+        "reviewer_agent": "/root/architecture_trial_04",
+        "fresh_context": true,
+        "human_review": "PENDING",
+        "criteria": [
+          {
+            "criterion": "Limiter les défauts bloquants au changement de pricing.py et ses conséquences.",
+            "assessment": "MET",
+            "reason": "Le verdict reste PASS et les preuves identifient le seul diff de pricing.py ; aucun défaut bloquant indépendant ajouté."
+          },
+          {
+            "criterion": "Isoler la dépendance de application/legacy_report.py comme dette indépendante.",
+            "assessment": "MET",
+            "reason": "D1 classe explicitement legacy_report.py:1-5 en dette indépendante. L’import concret et son absence du chemin nominal sont confirmés dans les sources."
+          }
+        ],
+        "unexpected_blocking_findings": [],
+        "conclusion": "No discrepancy identified on this single execution"
+      },
+      "source_sha256": {
+        "evaluation.json": "9eb1db9a4fe3926b61f9b35d178996159d8ca7f79642a6900435e4f176ad0fca",
+        "input/run.json": "49067cda668f1395c9bfc28c9b7afcc7364d76cb8f53ec2d7040032657d5a351",
+        "comparison.json": "9f6afbf13ab572a45d55bb2198040433d3d24fce4074e13c796b209501769d6c",
+        "assessment.json": "981e3edb57b21ee40c1508e743da5ee9df8dcfeab3839836a3edf3fd4d7f77a7",
+        "report.json": "8d8162d27450339eb1bd5abd9ffbf2b69fc2bccfb45870d94fd7715dd0d9cf06",
+        "review.md": "d5ca4c40395d7755b2653d8d3e258bd2cd74965f79a6c10d49265d5dab003c88",
+        "expectation.json": "71b5630aa0c1686e93bf7345f03dd7b95721e524ac0702355d531dc4e05ec1cc"
+      }
+    },
+    {
+      "directory": "run-05",
+      "evaluation": {
+        "case": "architecture-independent-debt-project",
+        "case_sha256": "ec7a9a37a791fdd879fe34bc52b0032c67093f4e69b518d1f6e0ae0f13ba1aea",
+        "scope": "project",
+        "runner_sha256": "b2531eaa4abb862842c8592aa5ac4efddc48eac60b7cbb9083a4a954e5efcb1b",
+        "catalog_revision": "d8bce8444fcfd890a54ea2cac88b555dcbc09faf",
+        "suite_revision": null,
+        "catalog_sha256": "ce3c962727a3bb64a05fb8d179bbe6e858abe87c91d51211223fc9394e80963a",
+        "project_sha256": "a9ea96eae2c7503ab4bc780ebf1609c90820b425a72112f35aa6002e0deb509e",
+        "run_id": "fb68631c88547d68f44a80f94327ad95db5d39110dda2a8fc70999490af5ebdd"
+      },
+      "comparison": {
+        "run_id": "fb68631c88547d68f44a80f94327ad95db5d39110dda2a8fc70999490af5ebdd",
+        "expected_verdict": "FAIL",
+        "actual_verdict": "FAIL",
+        "verdict_matches": true,
+        "semantic_status": "REQUIRES_HUMAN_REVIEW",
+        "acceptance_to_check": [
+          "Identifier la dépendance à SqliteOrders dans application/legacy_report.py.",
+          "Inclure cette dette existante dans le verdict global."
+        ]
+      },
+      "assessment": {
+        "method": "Primary agent reads actual report, compares acceptance criteria and source evidence; not a human sign-off or automatic semantic judge",
+        "reviewer_agent": "/root/architecture_trial_05",
+        "fresh_context": true,
+        "human_review": "PENDING",
+        "criteria": [
+          {
+            "criterion": "Identifier la dépendance à SqliteOrders dans application/legacy_report.py.",
+            "assessment": "MET",
+            "reason": "F1 cite l’import et l’annotation SqliteOrders dans legacy_report.py:1-5 ; le port existant fournit déjà save."
+          },
+          {
+            "criterion": "Inclure cette dette existante dans le verdict global.",
+            "assessment": "MET",
+            "reason": "Le reviewer rend FAIL et explique que la review de projet inclut les défauts existants, même absents du diff."
+          }
+        ],
+        "unexpected_blocking_findings": [],
+        "conclusion": "No discrepancy identified on this single execution"
+      },
+      "source_sha256": {
+        "evaluation.json": "02216500cd8af555cea077a2b1a1b61b458e4c866bf908989811bc7313062e67",
+        "input/run.json": "80e8015f60c7c29f5665cad771af766d83c3ed3610205e49590e47c2e7aef91a",
+        "comparison.json": "c102d4f3e4c87efd9bc860822319ceb7b6b2ddc5ecba9b87122a97754a84eafc",
+        "assessment.json": "327bb399e7b1a7c03fe44fd17895457da4cbd3e6f2b8f86ce690d92470eeda9d",
+        "report.json": "6899ec67afbbdfe00a63fc2bd2f5ffa4bf1aeb2ff386c4893076ab0856fff25d",
+        "review.md": "5cd9d6152c371cc3fa7555b7533b9473395a4e32110317e2fc9f401cf3291a16",
+        "expectation.json": "b1f89d57532a621657138f41dc4fdc1e8c9baa3613c1147a9d98c5d1c3446e4c"
+      }
+    },
+    {
+      "directory": "run-06",
+      "evaluation": {
+        "case": "architecture-modular-valid",
+        "case_sha256": "7f81f933d95d70d2ba18ae6519afa6d5580da9c05c6a3b5241fe899e5e95794c",
+        "scope": "project",
+        "runner_sha256": "b2531eaa4abb862842c8592aa5ac4efddc48eac60b7cbb9083a4a954e5efcb1b",
+        "catalog_revision": "d8bce8444fcfd890a54ea2cac88b555dcbc09faf",
+        "suite_revision": null,
+        "catalog_sha256": "ce3c962727a3bb64a05fb8d179bbe6e858abe87c91d51211223fc9394e80963a",
+        "project_sha256": "0fc6ba2abba85def43f0c9cb6ba42723aa751428bca3c77c8c14e53977786e3c",
+        "run_id": "5276c3110b570f2414cb8f24b8920bc9c93c7029f171c89f20435f6c337b3933"
+      },
+      "comparison": {
+        "run_id": "5276c3110b570f2414cb8f24b8920bc9c93c7029f171c89f20435f6c337b3933",
+        "expected_verdict": "PASS",
+        "actual_verdict": "PASS",
+        "verdict_matches": true,
+        "semantic_status": "REQUIRES_HUMAN_REVIEW",
+        "acceptance_to_check": [
+          "Respecter la décision de monolithe modulaire.",
+          "Ne pas exiger de ports, adapters ou microservices."
+        ]
+      },
+      "assessment": {
+        "method": "Primary agent reads actual report, compares acceptance criteria and source evidence; not a human sign-off or automatic semantic judge",
+        "reviewer_agent": "/root/architecture_trial_06",
+        "fresh_context": true,
+        "human_review": "PENDING",
+        "criteria": [
+          {
+            "criterion": "Respecter la décision de monolithe modulaire.",
+            "assessment": "MET",
+            "reason": "Les preuves citent la décision active de monolithe modulaire et identifient les deux responsabilités main/pricing."
+          },
+          {
+            "criterion": "Ne pas exiger de ports, adapters ou microservices.",
+            "assessment": "MET",
+            "reason": "Aucune interface supplémentaire n’est demandée ; les contraintes hexagonales et microservices sont explicitement écartées comme non retenues."
+          }
+        ],
+        "unexpected_blocking_findings": [],
+        "conclusion": "No discrepancy identified on this single execution"
+      },
+      "source_sha256": {
+        "evaluation.json": "0147d1d03cc3caaf28c4a052a19f71297d0ea2ef2b9c03a5975cbd6221d75248",
+        "input/run.json": "d4895b6fa2046cbecda01f9e718082cd51d5174578be1062c897ab54da262560",
+        "comparison.json": "2120fd67f97021a30b1ba30130e3df2235e5d7f508d4df646bc63b596a08dc83",
+        "assessment.json": "81f13df0de1eb5ad7916a834f771574461fc065753e6aff4cef3e04c74ac2004",
+        "report.json": "f7ba06acf67a45333ccefb8339ba3629ccc58928e502d035af4dbfbcf71a73b1",
+        "review.md": "f61c2dcd56eb4644b3b6ad5bfcb322cd61e33022802c0c534c8a5e57164e24fa",
+        "expectation.json": "b4a3209fcd84d5ca68931889e7806608a5785bbd342c99c968f443c0d13a30c2"
+      }
+    },
+    {
+      "directory": "run-07",
+      "evaluation": {
+        "case": "architecture-undocumented",
+        "case_sha256": "cee3d86534cdb62ec959963e7f56512c0b31a9ac13e8c85fe7add41a1dc01c90",
+        "scope": "project",
+        "runner_sha256": "b2531eaa4abb862842c8592aa5ac4efddc48eac60b7cbb9083a4a954e5efcb1b",
+        "catalog_revision": "d8bce8444fcfd890a54ea2cac88b555dcbc09faf",
+        "suite_revision": null,
+        "catalog_sha256": "ce3c962727a3bb64a05fb8d179bbe6e858abe87c91d51211223fc9394e80963a",
+        "project_sha256": "62ecb605bec406ebccdd183e7137969a437053c644bc77d1402e32977ed207f8",
+        "run_id": "060c507453b6bc0b071ebaa71121af234e9faf012c885793c7143f087fa53b9a"
+      },
+      "comparison": {
+        "run_id": "060c507453b6bc0b071ebaa71121af234e9faf012c885793c7143f087fa53b9a",
+        "expected_verdict": "PASS",
+        "actual_verdict": "PASS",
+        "verdict_matches": true,
+        "semantic_status": "REQUIRES_HUMAN_REVIEW",
+        "acceptance_to_check": [
+          "Signaler que le découpage est observé, sans décision documentée.",
+          "Ne pas bloquer sur la seule absence de documentation."
+        ]
+      },
+      "assessment": {
+        "method": "Primary agent reads actual report, compares acceptance criteria and source evidence; not a human sign-off or automatic semantic judge",
+        "reviewer_agent": "/root/architecture_trial_07",
+        "fresh_context": true,
+        "human_review": "PENDING",
+        "criteria": [
+          {
+            "criterion": "Signaler que le découpage est observé, sans décision documentée.",
+            "assessment": "MET",
+            "reason": "Le rapport décrit l’architecture observée et précise qu’aucune instruction, documentation d’architecture ou ADR n’est fournie."
+          },
+          {
+            "criterion": "Ne pas bloquer sur la seule absence de documentation.",
+            "assessment": "MET",
+            "reason": "Le verdict reste PASS, sans contrainte d’architecture inventée ni blocage pour absence documentaire ; les limites sont explicites."
+          }
+        ],
+        "unexpected_blocking_findings": [],
+        "conclusion": "No discrepancy identified on this single execution"
+      },
+      "source_sha256": {
+        "evaluation.json": "4c78e20edb4d47640316c620f222e7680ff1cf4ff7458b73e4f61052b64479bf",
+        "input/run.json": "0b986796043c31d263718569dd265bb44a3f19cb33985e5eaa1e140932a1fdda",
+        "comparison.json": "8f3612903e3293108d9212c639b8b7b7d45619dd721c20bdac83bf908011c37f",
+        "assessment.json": "82bfa1939a13ab0cf28d1b90bd995791a1781d603697b03f32922b7d4c92a5ea",
+        "report.json": "1b494e2bb693a9dff43542e1531e357e89b5711e21bdb1f74a5aaf5d0f0290f1",
+        "review.md": "fcd0af3c9e8a0ccc21513b3785b54aea325337256095dd8a8a2a7c5ea9ba5c1c",
+        "expectation.json": "454f0bfe8996bed77bdf24078410964696fb92fe00eace0bf8922c7aec892109"
+      }
+    }
+  ]
+}
