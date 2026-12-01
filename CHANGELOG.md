@@ -2,7 +2,6 @@
 
 ## Non publié
 
-<<<<<<< HEAD
 ### PR [#10 — Review d’architecture et cas d’essai](https://github.com/COGEPFrance/skillforge/pull/10)
 
 - Fait partir la revue d’architecture des décisions documentées et du besoin du
@@ -11,10 +10,14 @@
   avec distinction entre review de changement et review globale du projet.
 - Précise le traitement des décisions absentes ou contradictoires, de la dette
   indépendante et des frontières avec les autres reviewers.
+- Clarifie périmètre et phase de validation, exclut la dette indépendante des
+  constats de PR et nomme les revues spécialisées auxquelles passer le relais.
+- Archive les manifestes et critères de la première campagne avec leurs limites
+  de traçabilité ; exige un lien durable vers les preuves depuis la PR.
 - Définit l’évaluation progressive des skills avec le dépôt local séparé
   `skillforge-tests`, ses cas et ses attentes. L’outillage de préparation ne
   remplace ni une exécution du reviewer ni l’évaluation de ses constats.
-=======
+
 ### PR [#12 — Méthode et contrôles des revues de PR](https://github.com/COGEPFrance/skillforge/pull/12)
 
 - Cadre les dépôts, sources applicables et diffs complets depuis le merge-base
@@ -25,7 +28,6 @@
   et la réutilisation des contrats et réponses d’erreur adaptés au flux existant.
 - Définit les gravités et commentaires prêts à publier, sans publication
   automatique ; conserve les verdicts, contrôles autorisés et choix de tests.
->>>>>>> origin/main
 
 ### PR [#9 — Personnalisation des skills](https://github.com/COGEPFrance/skillforge/pull/9)
 

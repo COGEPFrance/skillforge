@@ -26,7 +26,7 @@
 
 Présenter l’architecture comprise, les décisions et leurs sources, les scénarios suivis, les dépendances et les contrôles de frontières disponibles. Justifier une nouvelle abstraction ou dépendance par un besoin concret. Une revue de structure ne prouve pas le comportement en exécution.
 
-La lecture est globale, le verdict respecte le périmètre : pour un changement, distinguer ses défauts et conséquences de la dette indépendante ; pour une revue de projet, prioriser aussi les défauts existants dans le périmètre annoncé. Une préférence de style ne constitue pas un défaut. Une contradiction indispensable non résolue relève de `BLOCKED`, pas d’une architecture inventée par le reviewer.
+La lecture est globale, le verdict respecte le périmètre : pour un changement, garder la dette indépendante hors des constats et du verdict, avec une observation hors périmètre seulement si elle est indispensable à la compréhension ; pour une revue de projet, prioriser aussi les défauts existants dans le périmètre annoncé. Une préférence de style ne constitue pas un défaut. Une contradiction indispensable non résolue relève de `BLOCKED`, pas d’une architecture inventée par le reviewer.
 
 ## Contrats et erreurs existants
 

@@ -27,8 +27,9 @@ ni remplacer le [parcours de sélection des revues](../workflows/review-sequence
 - Partir du comportement attendu, des invariants et des erreurs prévues. Lire
   le diff et assez de contexte, d’appels, de contrats et de tests pour suivre le
   chemin qui déclenche le problème, dans le dépôt et le périmètre retenus.
-- Relier chaque défaut au changement : introduit par lui ou rendu directement
-  pertinent par lui. Ne pas transformer la revue en inventaire de dette ancienne.
+- Pour une revue de changement, relier chaque défaut au changement : introduit
+  par lui ou rendu directement pertinent par lui. Ne pas transformer cette revue
+  en inventaire de dette ancienne.
 - Établir un scénario déclencheur, l’effet observable ou l’invariant violé et une
   correction actionnable. Distinguer défaut démontré, hypothèse à confirmer et
   préférence de style ; une préférence seule ne justifie pas un constat.
