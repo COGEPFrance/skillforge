@@ -1,13 +1,13 @@
 ---
 name: review-domain-models
-description: "Examiner les modèles métier et la préservation de leurs invariants. Produire une revue spécialisée sans corriger les fichiers."
+description: "Examiner les états et transitions des modèles métier avant leurs mécanismes de validation, et vérifier la préservation des invariants. Produire une revue sans corriger les fichiers."
 ---
 
 # review-domain-models
 
 ## Périmètre
 
-Examiner les modèles métier et la préservation de leurs invariants. Identifier les fichiers, contrats et preuves utiles ; ne pas élargir cette revue en audit général.
+Examiner les états et transitions des modèles métier avant leurs mécanismes de validation, et vérifier la préservation des invariants.
 
 ## Critères partagés
 
@@ -18,10 +18,11 @@ pour cadrer le dépôt, les sources et la comparaison, même en invocation seule
 
 ## Examen
 
-1. Identifier la révision examinée et la phase demandée : préliminaire ou finale.
-2. Distinguer entité, valeur, DTO et modèle externe ; examiner identité et invariants.
-3. Suivre création, transitions et mutations pour repérer validations contournées ou couplage au transport et au stockage.
-4. Utiliser les contrôles pertinents disponibles, dans un environnement de test isolé et autorisé, sans mutation de la production. Relier les constats à un emplacement et un effet ; séparer faits et hypothèses.
+1. Reconstituer identité, états autorisés, invariants et transitions à partir des règles métier applicables ; distinguer entité, valeur, agrégat, DTO et modèle externe.
+2. Suivre création, transitions, mutations et reconstructions utilisées par les consommateurs. Vérifier les refus attendus, l’absence d’état partiellement modifié après échec et les chemins contournant la validation.
+3. Vérifier où sont protégées les règles : un modèle structurellement valide peut accepter une transition métier interdite. Ne pas inventer une règle métier absente.
+4. Examiner ensuite les mécanismes de la technologie retenue, les conversions aux frontières et les métadonnées exigées. Respecter les décisions Python/Pydantic du catalogue.
+5. Exercer les cas valides, invalides et transitions pertinents dans un environnement isolé et autorisé ; limiter les garanties aux chemins réellement examinés.
 
 ## Compatibilité des validations
 
@@ -35,6 +36,6 @@ Appliquer les [critères Pydantic](../../../references/domain-models.md#python--
 
 ## Restitution
 
-Appliquer le [format de résultat](../../../workflows/review-result.md) : `PASS`, `FAIL` ou `BLOCKED`, preuves, limites et corrections attendues. Une preuve indispensable manquante ne vaut pas validation. Préciser les garanties reportées lors d’une revue préliminaire.
+Appliquer le [format commun de résultat et de commentaire](../../../workflows/review-result.md).
 
 Ne pas corriger le code ni lancer le prochain agent. Le workflow décide du passage suivant et applique la [boucle de correction](../../../workflows/correction-loop.md).
