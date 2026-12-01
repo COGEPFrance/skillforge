@@ -2,7 +2,7 @@
 
 ## Non publié
 
-### Revue et production de l'observabilité
+### PR [#19 — Revue et production de l’observabilité](https://github.com/COGEPFrance/skillforge/pull/19)
 
 - Relie questions d'exploitation, câblage réel et justesse des signaux ; précise
   contexte concurrent, exposition, cardinalité et échantillonnage.
