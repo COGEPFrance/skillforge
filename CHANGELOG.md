@@ -2,6 +2,18 @@
 
 ## Non publié
 
+### PR [#16 — Revue des échanges de messages](https://github.com/COGEPFrance/skillforge/pull/16)
+
+- Suit le parcours réellement câblé, distingue publication, livraison et effet
+  métier, et vérifie identité, acquittements et fenêtres de panne applicables.
+- Précise ordre par clé, versions, retries et erreurs définitives sans imposer
+  un broker ou un pattern. Arclith est conditionné au choix du projet.
+- Précise le point de confirmation de publication et sa garantie ; ne déduit
+  pas la durabilité du seul retour sans erreur. Conditionne les contrôles de
+  rejeu et de coexistence aux capacités et déploiements supportés.
+- Sépare preuves applicatives et garanties du transport ; coordonne les revues
+  de cohérence et résilience sans reporter les défauts directement démontrés.
+
 ### PR [#15 — Revue des tests](https://github.com/COGEPFrance/skillforge/pull/15)
 
 - Relie les scénarios aux garanties et au pouvoir de détection des assertions,
