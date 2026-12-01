@@ -2,6 +2,17 @@
 
 ## Non publié
 
+### PR [#15 — Revue des tests](https://github.com/COGEPFrance/skillforge/pull/15)
+
+- Relie les scénarios aux garanties et au pouvoir de détection des assertions,
+  distingue doubles, intégration réelle et preuves manquantes.
+- Précise isolation, ordre, nettoyage et attente asynchrone ; conserve les
+  validations préliminaires sans certifier un comportement encore absent.
+- Conserve les décisions utilisateur existantes : mocks pour les nouveaux TU,
+  couverture minimale de 80 % avec 90 % visés, suite et job métier isolés en CI
+  et couverture métier séparée. Maintient la cohérence avec les producteurs,
+  le README et le journal des arbitrages, sans nouvel assouplissement de politique.
+
 ### PR [#14 — Configuration et intégration de service](https://github.com/COGEPFrance/skillforge/pull/14)
 
 - Suit les valeurs effectives, unités, priorités, contraintes croisées, modes et
