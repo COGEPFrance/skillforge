@@ -2,6 +2,21 @@
 
 ## Non publié
 
+### PR [#14 — Configuration et intégration de service](https://github.com/COGEPFrance/skillforge/pull/14)
+
+- Suit les valeurs effectives, unités, priorités, contraintes croisées, modes et
+  moment d’application de la configuration, avec refus des replis non prévus.
+- Vérifie le point d’entrée réel, la sélection et l’usage des composants, les
+  parcours fonctionnels et les ressources à l’arrêt et en démarrage échoué.
+- Distingue preuves par mocks, garanties de fournisseurs réels, dépendances
+  indispensables et capacités optionnelles, sans imposer un framework.
+- Borne les contrôles de cycle de vie aux ressources et chemins affectés ou
+  rendus pertinents par le changement ; conserve la portée annoncée en revue de projet.
+- Raccorde le référentiel d’intégration au catalogue commun et au skill de
+  production ; délègue la restitution des deux reviewers au format commun.
+- Accompagne ces critères de douze cas dans le dépôt de tests : configuration
+  effective, bootstrap livré, ressources et garanties manquantes ou optionnelles.
+
 ### PR [#13 — Review du code local](https://github.com/COGEPFrance/skillforge/pull/13)
 
 - Précise correction locale, états partagés, erreurs et asynchronisme ; conserve
