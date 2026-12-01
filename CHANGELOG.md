@@ -2,6 +2,15 @@
 
 ## Non publié
 
+### Revue et préparation de livraison
+
+- Rattache le verdict au commit, à la PR, à l’artefact ou au déploiement préparé,
+  avec preuves applicables, dépendances et statut réel de publication.
+- Vérifie arrêt et reprise après nouvelles écritures ; accepte les préparations
+  et PR empilées sans exiger une publication déjà effectuée.
+- Fait revérifier contenu, références et contexte juste avant une action autorisée
+  dans les quatre skills de préparation ; préserve les opérations concurrentes.
+
 ### PR [#12 — Méthode et contrôles des revues de PR](https://github.com/COGEPFrance/skillforge/pull/12)
 
 - Cadre les dépôts, sources applicables et diffs complets depuis le merge-base

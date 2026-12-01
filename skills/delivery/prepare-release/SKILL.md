@@ -16,7 +16,8 @@ Lire les sections pertinentes de ces références pour le changement ; elles por
 
 1. Identifier conventions de version, contenu depuis la dernière release et consommateurs affectés.
 2. Préparer notes, version, dépendances et migrations nécessaires à partir du changelog précis : changements concrets, corrections, incompatibilités et PR associées. Déplacer les entrées non publiées vers la version livrée lors de la release effective, sans annoncer de garanties non validées.
-3. Préciser reprise et risques ; distinguer préparation de tag, publication du tag et publication de release.
+3. Vérifier le contenu de l’artefact préparé et rattacher ses preuves à la source/version/construction identifiées ; ne pas substituer les tests du checkout à ceux du paquet lorsque sa composition est en jeu. Préciser reprise et risques ; conserver version/tag et notes comme proposés tant qu’ils ne sont pas publiés.
+4. Avant toute publication explicitement autorisée après `PASS` de `review-delivery`, appliquer le [passage à l’action](../../../references/delivery.md#passage-de-la-préparation-à-laction) : revérifier source, artefact, cible et état distant pertinent. Arrêter sur un écart, puis vérifier les objets effectivement publiés avant de l’annoncer.
 
 ## Résultat et passage de relais
 
