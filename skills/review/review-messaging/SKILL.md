@@ -25,8 +25,9 @@ celles du projet et de son transport effectif, sans présumer un broker ou Arcli
    la configuration pertinente ; un handler appelé directement ne prouve pas
    le routage ni le comportement du transport.
 2. Comparer la garantie requise aux effets obtenus : moment de l'acquittement,
-   confirmation de publication, erreurs propagées et fenêtres de panne entre
-   persistance, publication, effet métier et acquittement.
+   point de confirmation de publication et garantie associée, erreurs propagées
+   et fenêtres de panne entre persistance, publication, effet métier et
+   acquittement.
 3. Vérifier identité, doublons, rejeu et concurrence applicables : distinguer une
    livraison répétée d'une nouvelle opération de même contenu, et une opération
    déjà réussie d'une tentative interrompue. Vérifier la portée et la durée de
@@ -34,7 +35,9 @@ celles du projet et de son transport effectif, sans présumer un broker ou Arcli
 4. Examiner message invalide, refus métier et panne temporaire : politique de
    retry, progression des tentatives, abandon ou reprise et destination finale
    selon le contrat. Vérifier l'ordre seulement là où il est nécessaire, avec
-   sa clé et sa portée ; examiner coexistence et rejeu des versions supportées.
+   sa clé et sa portée. Examiner la compatibilité en coexistence ou en rejeu
+   lorsque ces capacités sont prévues par le cycle de vie des messages et la
+   stratégie de déploiement du projet, sans les imposer aux autres flux.
 5. Utiliser les contrôles pertinents dans l'environnement de test autorisé,
    sans modifier les entrées ni la production. Relier les constats à un scénario,
    un emplacement et un effet ; distinguer lecture, simulation et transport réel.

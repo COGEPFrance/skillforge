@@ -8,6 +8,9 @@
   métier, et vérifie identité, acquittements et fenêtres de panne applicables.
 - Précise ordre par clé, versions, retries et erreurs définitives sans imposer
   un broker ou un pattern. Arclith est conditionné au choix du projet.
+- Précise le point de confirmation de publication et sa garantie ; ne déduit
+  pas la durabilité du seul retour sans erreur. Conditionne les contrôles de
+  rejeu et de coexistence aux capacités et déploiements supportés.
 - Sépare preuves applicatives et garanties du transport ; coordonne les revues
   de cohérence et résilience sans reporter les défauts directement démontrés.
 

@@ -6,12 +6,19 @@
   producteurs, consommateurs, destinations et effets métier. Partir des briefs,
   contrats et configurations applicables au projet.
 - Distinguer acceptation de publication, livraison au consommateur et effet
-  métier réussi. Énoncer les garanties nécessaires et leur périmètre ; ne pas
-  déduire une unicité d'effet d'une promesse de livraison seule.
+  métier réussi. Identifier le point exact qui confirme l'acceptation et sa
+  garantie : acceptation locale par le client, réception par le transport ou
+  persistance durable selon le contrat effectif. Un retour sans erreur ne
+  prouve pas à lui seul une publication durable. Énoncer les garanties
+  nécessaires et leur périmètre ; ne pas déduire une unicité d'effet d'une
+  promesse de livraison seule.
 - Suivre sérialisation et enveloppe, routage et abonnements, validation et
   handler réellement sélectionné. Vérifier les champs, représentations et
-  versions supportées, y compris anciens messages rejoués et déploiement
-  progressif. Un test direct du handler peut contourner un mauvais routage.
+  versions supportées selon le cycle de vie des messages et la stratégie de
+  déploiement du projet. Vérifier la compatibilité des anciens messages rejoués
+  ou des versions coexistantes lorsque le rejeu ou le déploiement progressif
+  sont prévus ; ne pas imposer ces capacités à un flux qui ne les supporte pas.
+  Un test direct du handler peut contourner un mauvais routage.
 - Réutiliser les capacités du socle et du transport effectivement retenus ;
   Arclith seulement si choisi par le projet. Leur présence ne prouve ni leur
   bonne configuration ni leur utilisation sur le chemin réel.
@@ -46,9 +53,9 @@
   des messages en échec selon les exigences. Un compteur remis à zéro à chaque
   republication peut neutraliser une limite apparente. Ne pas réessayer une
   opération irrémédiablement invalide sans politique explicite.
-- Pour le rejeu, préciser autorisation, identité conservée ou nouvelle selon
-  l'intention, effets antérieurs et reprise attendue. Transmettre les scénarios
-  complémentaires à la [résilience](resilience.md).
+- Si le rejeu est supporté, préciser autorisation, identité conservée ou nouvelle
+  selon l'intention, effets antérieurs et reprise attendue. Transmettre les
+  scénarios complémentaires à la [résilience](resilience.md).
 - Propager la corrélation sans secrets ; rendre exploitables les informations
   nécessaires pour diagnostiquer retard, accumulation, tentatives et abandon.
   L'audit complet de télémétrie relève de sa revue spécialisée.
