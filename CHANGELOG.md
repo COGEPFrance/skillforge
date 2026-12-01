@@ -17,6 +17,51 @@
 - Accompagne ces critères de douze cas dans le dépôt de tests : configuration
   effective, bootstrap livré, ressources et garanties manquantes ou optionnelles.
 
+### PR [#13 — Review du code local](https://github.com/COGEPFrance/skillforge/pull/13)
+
+- Précise correction locale, états partagés, erreurs et asynchronisme ; conserve
+  la méthode commune et les frontières avec les reviewers spécialisés.
+- Renforce petites fonctions, responsabilité unique, entrées/sorties limitées
+  et mutualisation d’un même traitement, y compris avant toute divergence.
+- Autorise les spécialisations par héritage ou dérivation lorsque le contrat
+  commun tient ; évite l’héritage imposé et les objets fourre-tout.
+- Explicite la condition sémantique et le périmètre autorisé de mutualisation ;
+  distingue revue de changement et revue de projet dans la méthode commune.
+- Délègue les champs des constats au format partagé de résultat et de commentaire.
+- Accompagne ces critères de neuf cas dans le dépôt de tests, dont des fonctions
+  correctes à l’exécution mais insuffisamment découpées ou inutilement dupliquées.
+
+### PR [#11 — Contrats et composants](https://github.com/COGEPFrance/skillforge/pull/11)
+
+- Précise les responsabilités des reviews lib, modèles métier, ports, use cases
+  et adapters ; part du besoin et des sources du contrat avant les mécanismes.
+- Examine les garanties des bibliothèques sans imposer plusieurs consommateurs,
+  les transitions métier avant Pydantic, la sémantique des ports, l’ordre des
+  décisions et effets, et les garanties réellement obtenues par les adapters.
+- Distingue périmètre changement/projet, hypothèses et décisions indispensables,
+  preuves disponibles et limites des autres revues spécialisées.
+- Centralise le cadrage dans la méthode commune et la restitution dans le
+  format partagé de résultat et de commentaire. Rend explicite la conformité
+  de l’adapter au port et distingue preuves techniques et simulations.
+- Ajoute seize cas dans le dépôt de tests compagnon, dont une régression sur les
+  garanties définies dans la documentation sans répétition dans les docstrings.
+
+### PR [#10 — Review d’architecture et cas d’essai](https://github.com/COGEPFrance/skillforge/pull/10)
+
+- Fait partir la revue d’architecture des décisions documentées et du besoin du
+  projet ; rend les critères hexagonaux et microservices conditionnels.
+- Ajoute une lecture globale des responsabilités, dépendances et scénarios,
+  avec distinction entre review de changement et review globale du projet.
+- Précise le traitement des décisions absentes ou contradictoires, de la dette
+  indépendante et des frontières avec les autres reviewers.
+- Clarifie périmètre et phase de validation, exclut la dette indépendante des
+  constats de PR et nomme les revues spécialisées auxquelles passer le relais.
+- Archive les manifestes et critères de la première campagne avec leurs limites
+  de traçabilité ; exige un lien durable vers les preuves depuis la PR.
+- Définit l’évaluation progressive des skills avec le dépôt local séparé
+  `skillforge-tests`, ses cas et ses attentes. L’outillage de préparation ne
+  remplace ni une exécution du reviewer ni l’évaluation de ses constats.
+
 ### PR [#12 — Méthode et contrôles des revues de PR](https://github.com/COGEPFrance/skillforge/pull/12)
 
 - Cadre les dépôts, sources applicables et diffs complets depuis le merge-base
