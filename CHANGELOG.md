@@ -2,7 +2,7 @@
 
 ## Non publié
 
-### Revue et préparation de livraison
+### PR [#24 — Revue et préparation de livraison](https://github.com/COGEPFrance/skillforge/pull/24)
 
 - Rattache le verdict au commit, à la PR, à l’artefact ou au déploiement préparé,
   avec preuves applicables, dépendances et statut réel de publication.
