@@ -2,6 +2,13 @@
 
 ## Non publié
 
+### PR [#22 — Revue de performance](https://github.com/COGEPFrance/skillforge/pull/22)
+
+- Cadre charge, engagements et preuves proportionnées, sans benchmark obligatoire
+  ni promesse de scalabilité sur une simple lecture de code.
+- Suit le travail réellement terminé, les bornes de ressources et les comparaisons
+  équivalentes ; distingue défaut démontré et mesure indispensable indisponible.
+
 ### PR [#21 — Revue de compatibilité](https://github.com/COGEPFrance/skillforge/pull/21)
 
 - Cadre les combinaisons de versions réellement supportées et leurs preuves,
