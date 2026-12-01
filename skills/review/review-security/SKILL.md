@@ -42,7 +42,9 @@ Réutiliser le socle retenu ; Arclith s'applique seulement si choisi par le proj
    ou un scan vert ne démontre pas une sécurité globale.
 6. Établir chaque défaut avec entrée/acteur, chemin et impact de confidentialité,
    intégrité ou disponibilité. Utiliser les contrôles locaux utiles et autorisés,
-   sans modifier les entrées ni la production ; conserver preuves et limites.
+   en construisant ou faisant varier des entrées synthétiques pour les cas
+   autorisés et refusés, sans modifier les sources examinées ni la production ;
+   conserver preuves et limites.
 
 ## Preuves et frontières
 
