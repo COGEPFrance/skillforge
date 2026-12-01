@@ -2,6 +2,18 @@
 
 ## Non publié
 
+### PR [#19 — Revue et production de l’observabilité](https://github.com/COGEPFrance/skillforge/pull/19)
+
+- Relie questions d'exploitation, câblage réel et justesse des signaux ; précise
+  contexte concurrent, exposition, cardinalité et échantillonnage.
+- Distingue émission, export et consultation ; respecte les dépendances
+  optionnelles et conditionne Arclith au projet dans les deux skills.
+- Précise le niveau de preuve dès la description de l’instrumentation ; autorise
+  l’inspection en lecture seule d’artefacts existants autorisés avec restitutions
+  expurgées, tout en réservant les scénarios exécutés aux données synthétiques.
+- Aligne instrument-service sur ces garanties et sur les preuves réellement
+  disponibles, sans imposer les trois types de signaux ou une chaîne distante.
+
 ### PR [#18 — Revue de résilience](https://github.com/COGEPFrance/skillforge/pull/18)
 
 - Suit délais, annulation et budget global de retries jusqu'aux opérations réelles.
