@@ -7,7 +7,7 @@ description: "Vérifier qu’une configuration est chargée, validée et effecti
 
 ## Périmètre
 
-Suivre les options de leurs sources à leurs effets réels, selon le contrat et les modes supportés du projet. Distinguer review de changement et review de projet ; pour un changement, séparer la dette indépendante de ses défauts et conséquences. Ne pas imposer de format de fichier ou de mécanisme de rechargement absent du besoin.
+Suivre les options de leurs sources à leurs effets réels, selon le contrat et les modes supportés du projet. Cadrer le périmètre changement ou projet selon la méthode commune. Ne pas imposer de format de fichier ou de mécanisme de rechargement absent du besoin.
 
 ## Critères partagés
 
@@ -36,8 +36,8 @@ auparavant valide dans le chargeur réel jusqu’au démarrage ou au traitement.
 
 ## Restitution
 
-Appliquer le [format de résultat](../../../workflows/review-result.md) : `PASS`, `FAIL` ou `BLOCKED`, preuves, limites et corrections attendues. Une preuve indispensable manquante ne vaut pas validation. Préciser les garanties reportées lors d’une revue préliminaire.
+Appliquer le [format commun de résultat et de commentaire](../../../workflows/review-result.md).
 
-Pour chaque défaut, préciser option et mode, sources en conflit ou valeur déclenchante, valeur effectivement utilisée, consommateur, effet et principe de correction. Distinguer une valeur observée d’une règle confirmée et les observations par mock d’une garantie de fournisseur réel.
+Préciser les options et modes examinés, leurs sources, les valeurs déclenchantes et effectivement utilisées, ainsi que leurs consommateurs. Distinguer une valeur observée d’une règle confirmée et les observations par mock d’une garantie de fournisseur réel.
 
 Ne pas corriger le code ni lancer le prochain agent. Le workflow décide du passage suivant et applique la [boucle de correction](../../../workflows/correction-loop.md).

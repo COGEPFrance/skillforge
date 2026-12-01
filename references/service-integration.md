@@ -1,5 +1,13 @@
 # Assemblage et parcours effectif
 
+## Portée
+
+Référence commune à la production et à la revue de l’intégration des composants
+d’un service. Les critères décrivent l’assemblage et les garanties attendus ;
+les skills distinguent leur implémentation de leur examen sans modification.
+Pour un changement, cibler les parcours et ressources affectés ou rendus
+directement pertinents par lui. Une revue de projet couvre le périmètre annoncé.
+
 ## Graphe réellement utilisé
 
 Partir du point d’entrée du service et de sa factory ou de son bootstrap réel,
@@ -24,6 +32,9 @@ résilience ou la cohérence transactionnelle.
 
 Examiner ordre d’initialisation, partage des instances, ouverture et fermeture
 des ressources, arrêt normal et nettoyage après démarrage partiellement échoué.
+Pour un changement, limiter cet examen aux ressources et chemins
+d’initialisation affectés ou rendus directement pertinents ; une revue de projet
+couvre leur cycle de vie dans tout le périmètre annoncé.
 Respecter la propriété des ressources : ne pas exiger de fermer une ressource
 que le contrat confie à l’appelant. Si le service annonce son état prêt, vérifier
 qu’il correspond aux capacités effectivement disponibles selon son contrat.
@@ -43,7 +54,8 @@ Une capacité optionnelle absente ne bloque pas automatiquement un parcours
 fonctionnel démontré, si le contrat autorise son absence.
 
 L’architecture vérifie les responsabilités et dépendances attendues ; la
-configuration vérifie les valeurs ; cette revue vérifie leur assemblage effectif.
+configuration vérifie les valeurs ; l’intégration et sa revue portent sur leur
+assemblage effectif.
 La review du socle couvre l’initialisation avant fonctionnalité. Observabilité,
 résilience et cohérence des données approfondissent leurs garanties : vérifier
 les branchements et signaux pertinents ici, sans annoncer leur validation globale.
