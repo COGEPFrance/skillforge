@@ -36,12 +36,15 @@ pour rejeux ; convergence et migrations lorsque concernés.
    perdues, décisions concurrentes ou nettoyage d'une nouvelle réservation par
    un ancien propriétaire. Choisir la preuve selon l'invariant et la concurrence
    réellement supportée, sans imposer verrou, transaction ou niveau d'isolation.
-5. Examiner résultats ambigus, rejeux et coupures écriture/publication : une
-   exception ne prouve pas l'absence de commit. Vérifier reconnaissance de
-   l'opération, absence de double effet, reprise et convergence promises.
-6. Pour migrations ou réparations, examiner données existantes, coexistence
-   des versions, interruption et réexécution selon le déploiement prévu.
-   Distinguer rollback du code, réversibilité des données et compensation.
+5. Examiner résultats ambigus, rejeux et coupures écriture/publication :
+   l'absence de réponse certaine après envoi ne prouve pas l'absence de commit.
+   Vérifier la reconnaissance de l'opération, l'absence de double effet,
+   ainsi que la reprise et la convergence promises.
+6. Pour migrations ou réparations, examiner données existantes, interruption
+   et réexécution selon le déploiement prévu. Vérifier la compatibilité des
+   versions coexistantes lorsque la stratégie du projet supporte cette
+   coexistence, sans l’imposer à un arrêt coordonné. Distinguer rollback du
+   code, réversibilité des données et compensation.
 
 ## Preuves et frontières
 

@@ -7,7 +7,7 @@
   avec des ports/adapters, garder les détails du moteur dans l'adapter.
 - Définir le comportement en cas de concurrence, mise à jour partielle ou conflit.
 - Expliciter la cohérence entre écriture durable et publication d’un message. Choisir un mécanisme adapté au besoin et aux capacités disponibles plutôt qu’un pattern systématique.
-- Prévoir les migrations et reprises nécessaires ; considérer le déploiement progressif et les données écrites par plusieurs versions.
+- Prévoir les migrations et reprises nécessaires selon la stratégie de déploiement et de compatibilité du projet. Vérifier la coexistence des versions et le déploiement progressif lorsqu’ils sont supportés, sans les imposer à un arrêt coordonné.
 - Distinguer retour arrière du code, réversibilité des données et effets externes irréversibles.
 
 ## Représentations et transactions effectives
@@ -66,10 +66,11 @@ Ne pas imposer ces scénarios à un changement sans invariant concurrent concern
 
 ## Résultats ambigus et rejeux
 
-Une TimeoutError après envoi d'une écriture peut laisser un résultat inconnu,
-avec commit effectivement réalisé. Identifier l'opération de manière stable
-selon sa portée, puis vérifier comment un rejeu reconnaît succès, échec ou état
-partiel sans appliquer un second effet ni supprimer un effet légitime.
+Après envoi d'une écriture, l'absence de réponse certaine peut laisser un résultat
+inconnu alors que le commit a déjà été réalisé : expiration de délai, déconnexion
+ou perte de réponse. Identifier l'opération de manière stable selon sa portée,
+puis vérifier comment un rejeu reconnaît succès, échec ou état partiel sans
+appliquer un second effet ni supprimer un effet légitime.
 Distinguer nouvelle opération de contenu identique et reprise de la même
 opération. Examiner enregistrement du résultat et effets associés ensemble.
 
@@ -88,11 +89,15 @@ les données doivent converger sans écraser une version plus récente. Ne pas
 imposer une mise à jour synchrone si le contrat autorise explicitement le retard.
 
 Pour migrations et réparations concernées, partir de données déjà présentes :
-conversion, déploiement progressif, coexistence des lecteurs/écrivains, reprise
-après interruption et réexécution selon le plan annoncé. Vérifier les invariants
-après migration et les risques de réinterprétation ou double transformation.
-Distinguer retour arrière du code et réversibilité effective des données ; ne
-pas imposer migration en ligne ou rollback automatique à un arrêt coordonné.
+conversion, reprise après interruption et réexécution selon le plan annoncé.
+Si la stratégie du projet prévoit un déploiement progressif ou la coexistence
+de lecteurs/écrivains de plusieurs versions, vérifier leur compatibilité avec
+ces données. Un arrêt coordonné ne dispense pas de vérifier les données
+existantes, sans exiger une coexistence qui n’est pas supportée. Vérifier les
+invariants après migration et les risques de réinterprétation ou double
+transformation. Distinguer retour arrière du code et réversibilité effective
+des données ; ne pas imposer migration en ligne ou rollback automatique à un
+arrêt coordonné.
 
 ## Preuves attendues
 
