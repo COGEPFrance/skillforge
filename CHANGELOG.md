@@ -2,6 +2,15 @@
 
 ## Non publié
 
+### PR [#24 — Revue et préparation de livraison](https://github.com/COGEPFrance/skillforge/pull/24)
+
+- Rattache le verdict au commit, à la PR, à l’artefact ou au déploiement préparé,
+  avec preuves applicables, dépendances et statut réel de publication.
+- Vérifie arrêt et reprise après nouvelles écritures ; accepte les préparations
+  et PR empilées sans exiger une publication déjà effectuée.
+- Fait revérifier contenu, références et contexte juste avant une action autorisée
+  dans les quatre skills de préparation ; préserve les opérations concurrentes.
+
 ### PR [#23 — Revue de documentation](https://github.com/COGEPFrance/skillforge/pull/23)
 
 - Vérifie le parcours du lecteur, les prérequis, commandes, résultats et renvois

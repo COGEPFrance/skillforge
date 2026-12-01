@@ -17,7 +17,7 @@ Lire les sections pertinentes de ces références pour le changement ; elles por
 1. Vérifier branche source, cible, diff et état distant si accessible. Garder un sujet cohérent et le plus petit incrément livrable possible ; séparer les sujets indépendants et expliciter dépendances et reprise, sans imposer une PR par use case.
 2. Décrire la modification finale pour un lecteur sans le contexte du chat, avec validations et limites matérielles. Vérifier l’entrée précise du changelog et sa traçabilité vers la PR, selon le format du projet ; ne pas présenter un changement non livré comme publié.
 3. Préparer titre et corps, puis transmettre les artefacts et leurs preuves à `review-delivery`.
-4. Publier la branche ou ouvrir la PR uniquement après un verdict `PASS` de `review-delivery` sur le contenu à publier et si l’action est autorisée, puis vérifier le résultat distant. Un verdict `FAIL` ou `BLOCKED` impose la [boucle de correction](../../../workflows/correction-loop.md) avant toute publication.
+4. Publier ou ouvrir la PR seulement après `PASS` de `review-delivery` sur le contenu et si l’action est autorisée. Juste avant, appliquer le [passage à l’action](../../../references/delivery.md#passage-de-la-préparation-à-laction) : vérifier dépôt/worktree, source et cible explicites, contenu attendu et état distant. En cas d’écart, préserver le travail concurrent et réévaluer ; ne pas pousser implicitement la branche courante. Vérifier ensuite base, contenu et lien distants. Ajouter le numéro/lien réel au changelog lorsqu’il existe ; ne pas l’inventer avant ouverture. `FAIL` ou `BLOCKED` impose la [boucle de correction](../../../workflows/correction-loop.md).
 
 ## Résultat et passage de relais
 

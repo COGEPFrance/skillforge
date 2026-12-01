@@ -16,7 +16,7 @@ Lire les sections pertinentes de ces références pour le changement ; elles por
 
 1. Examiner diff et état du dépôt ; isoler les fichiers de la tâche sans emporter les changements d’autrui.
 2. Vérifier les validations requises et organiser le contenu et les messages selon les conventions du dépôt.
-3. Transmettre contenu exact et messages préparés à `review-delivery` ; créer le commit après `PASS` sur ce contenu et seulement si la demande l’autorise.
+3. Transmettre l’index exact identifié et les messages à `review-delivery`. Avant un commit autorisé après `PASS`, revérifier worktree, branche, contenu indexé et absence de fusion/rebase/conflits inattendus selon le [passage à l’action](../../../references/delivery.md#passage-de-la-préparation-à-laction). Arrêter si l’état a changé ; ne pas indexer les corrections non revues ou terminer une opération concurrente. Vérifier ensuite le commit créé.
 
 ## Résultat et passage de relais
 
