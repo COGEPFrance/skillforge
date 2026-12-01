@@ -2,7 +2,7 @@
 
 ## Non publié
 
-### Revue de performance
+### PR [#22 — Revue de performance](https://github.com/COGEPFrance/skillforge/pull/22)
 
 - Cadre charge, engagements et preuves proportionnées, sans benchmark obligatoire
   ni promesse de scalabilité sur une simple lecture de code.
