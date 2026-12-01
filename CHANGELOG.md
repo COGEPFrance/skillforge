@@ -2,7 +2,7 @@
 
 ## Non publié
 
-### Revue de documentation
+### PR [#23 — Revue de documentation](https://github.com/COGEPFrance/skillforge/pull/23)
 
 - Vérifie le parcours du lecteur, les prérequis, commandes, résultats et renvois
   utiles, avec sources et versions applicables.
