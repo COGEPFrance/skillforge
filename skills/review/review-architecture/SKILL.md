@@ -18,6 +18,9 @@ Une demande portant sur une PR ou un diff relève du premier périmètre, sauf i
 
 ## Critères partagés
 
+Appliquer d’abord la [méthode commune de revue](../../../references/review-method.md)
+pour cadrer le dépôt, les sources et la comparaison, même en invocation seule.
+
 - [architecture](../../../references/architecture.md)
 
 ## Examen
