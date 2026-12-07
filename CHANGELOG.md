@@ -2,7 +2,7 @@
 
 ## Non publié
 
-### Revue des retours anticipés
+### PR [#25 — Revue des retours anticipés](https://github.com/COGEPFrance/skillforge/pull/25)
 
 - Demande à `review-code` d’examiner les retours anticipés qui clarifient un
   cas de sortie et réduisent l’imbrication du chemin nominal.
