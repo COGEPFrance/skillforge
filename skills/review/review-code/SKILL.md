@@ -29,6 +29,10 @@ pour cadrer le dépôt, les sources et la comparaison, même en invocation seule
 
 Appliquer les [critères de découpage et mutualisation](../../../references/code-quality.md#fonctions-responsabilités-et-mutualisation), puis les [contrôles de typage et erreurs](../../../references/code-quality.md#typage-python-et-contrôles). Les métriques aident à localiser les problèmes ; expliciter responsabilités mélangées, charge de compréhension ou modification répétée plutôt que se contenter d’un slogan. Respecter un seuil bloquant configuré par le projet, sans inventer une limite universelle de lignes ou de paramètres.
 
+Vérifier si un retour anticipé rend un cas de sortie plus clair et réduit
+l’imbrication du chemin nominal. Signaler le point lorsque le gain de
+lisibilité est concret.
+
 Les reviewers de composants approfondissent leurs contrats et les reviewers spécialisés leurs risques. Signaler tout défaut directement démontré dans le périmètre, même s’il relève aussi d’un autre reviewer, sans certifier ses garanties spécialisées.
 
 ## Restitution

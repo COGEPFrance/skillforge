@@ -2,6 +2,11 @@
 
 ## Non publié
 
+### Revue des retours anticipés
+
+- Demande à `review-code` d’examiner les retours anticipés qui clarifient un
+  cas de sortie et réduisent l’imbrication du chemin nominal.
+
 ### PR [#24 — Revue et préparation de livraison](https://github.com/COGEPFrance/skillforge/pull/24)
 
 - Rattache le verdict au commit, à la PR, à l’artefact ou au déploiement préparé,
