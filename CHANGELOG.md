@@ -2,7 +2,7 @@
 
 ## Non publié
 
-### Suivi des discussions de revue
+### PR [#26 — Suivi des discussions de revue](https://github.com/COGEPFrance/skillforge/pull/26)
 
 - Demande de lire les réponses des fils de PR, y compris les fils résolus,
   et de vérifier les constats contestés sur la révision examinée.
