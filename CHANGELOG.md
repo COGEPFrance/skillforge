@@ -2,6 +2,13 @@
 
 ## Non publié
 
+### Suivi des discussions de revue
+
+- Demande de lire les réponses des fils de PR, y compris les fils résolus,
+  et de vérifier les constats contestés sur la révision examinée.
+- Maintient les blocages démontrés dans le verdict et rattache les suivis
+  au fil existant.
+
 ### PR [#25 — Découpage et lisibilité du code](https://github.com/COGEPFrance/skillforge/pull/25)
 
 - Demande à `review-code` d’examiner les retours anticipés qui clarifient un
