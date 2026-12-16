@@ -1,5 +1,9 @@
 # Correction et reprise des validations
 
+Cette boucle régit les validations du parcours de production. Une
+[revue ponctuelle de PR](review-sequences.md#revue-ponctuelle-dune-pr)
+suit son propre enchaînement de contrôles.
+
 1. Exécuter les agents sélectionnés séquentiellement dans l’ordre enregistré.
 2. Sur `FAIL` ou `BLOCKED`, arrêter les étapes suivantes et transmettre les constats à l’agent responsable du composant ou au responsable du prérequis.
 3. Identifier la phase propriétaire de l’artefact à corriger. Si elle diffère de la phase active, suspendre celle-ci et enregistrer le retour ; une seule phase reste active. Corriger dans le périmètre autorisé, en conservant les preuves du défaut et de la correction. Une revue n’effectue pas elle-même la correction.
