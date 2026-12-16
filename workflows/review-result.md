@@ -12,6 +12,11 @@ Séparer constats bloquants, suggestions et hypothèses. Pour chaque contrôle, 
 
 Une revue sélectionnée ne peut être omise silencieusement. Si son périmètre semble absent, faire réviser explicitement la sélection du parcours avant de continuer. Une revue préliminaire peut valider la structure sans certifier le comportement ; sa portée doit être explicite.
 
+En revue ponctuelle de PR, un défaut bloquant démontré donne `FAIL` au résultat
+consolidé. Indiquer aussi les contrôles restés `BLOCKED` et leurs prérequis.
+Un prérequis indispensable manquant donne `BLOCKED` au résultat consolidé
+lorsqu’aucun défaut bloquant n’est établi.
+
 ## Sortie attendue
 
 Révision et phase ; verdict ; constats avec gravité, emplacement et effet ; preuves ; limites ; corrections ou prérequis de reprise. Les suggestions non bloquantes n’empêchent pas `PASS`. Les constats non démontrés restent des hypothèses et ne deviennent pas automatiquement des défauts.
@@ -36,7 +41,8 @@ sinon, conserver l’incertitude dans les limites sans la transformer en défaut
 ## Commentaires prêts à publier
 
 Présenter chaque constat dans un bloc Markdown distinct, sans réunir des
-problèmes indépendants. Trier par gravité, puis fichier et ligne. Pour une PR,
+problèmes indépendants. Réunir dans le même commentaire les variantes confirmées
+d’un même défaut. Trier par gravité, puis fichier et ligne. Pour une PR,
 ancrer le commentaire sur la plus petite plage utile de lignes modifiées ; pour
 un artefact sans diff, donner l’emplacement précis dans l’état examiné.
 
@@ -55,6 +61,17 @@ Correction attendue ou piste de résolution actionnable.
 Un titre nomme le défaut observable plutôt qu’une règle abstraite. Une question
 ne remplace pas l’explication d’un défaut déjà établi. Présenter les commentaires
 à l’utilisateur ; leur préparation n’autorise pas leur publication sur GitHub.
+
+Pour une revue ponctuelle de PR, terminer les contrôles applicables qui peuvent
+être menés et préparer tous les constats confirmés avant de publier. Si l’envoi
+est autorisé, réunir les nouveaux commentaires et les réponses aux fils
+existants dans un même brouillon, puis soumettre cette seule revue. Si l’outil
+exige un envoi séparé pour les réponses, soumettre les nouveaux commentaires
+dans une seule revue et publier les réponses à la suite, selon la
+[méthode commune](../references/review-method.md#discussions-de-revue-précédentes).
+Avant l’envoi, vérifier que les constats et les lignes ciblées correspondent
+toujours à la révision de la PR. Si elle a changé, réexaminer les contrôles
+affectés et actualiser la revue.
 
 Si aucun défaut actionnable n’est trouvé, le dire explicitement et conserver le
 verdict justifié par les preuves et limites. Terminer par un bref rappel du

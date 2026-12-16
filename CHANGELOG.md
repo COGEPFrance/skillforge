@@ -2,6 +2,12 @@
 
 ## Non publié
 
+### PR [#27 — Revue groupée des PR](https://github.com/COGEPFrance/skillforge/pull/27)
+
+- Termine les contrôles indépendants d’une revue ponctuelle malgré un échec.
+- Vérifie les variantes d’une garantie modifiée dans la même passe et publie
+  ensemble les constats confirmés et le suivi des fils existants.
+
 ### PR [#26 — Suivi des discussions de revue](https://github.com/COGEPFrance/skillforge/pull/26)
 
 - Demande de lire les réponses des fils de PR, y compris les fils résolus,

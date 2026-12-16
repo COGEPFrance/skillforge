@@ -5,7 +5,12 @@ résoudre le dépôt, les sources applicables et, pour une PR, la comparaison
 complète depuis le merge-base. Les skills spécialisés la chargent aussi
 lorsqu’ils sont invoqués seuls.
 
-Avant l’exécution, enregistrer le périmètre, la révision, la phase active et la liste ordonnée des agents sélectionnés. L’ordre des phases reste libre selon [production-sequences.md](production-sequences.md) ; une revue de phase ne demande pas de produire les artefacts d’une autre phase avant de pouvoir passer. Motiver les revues omises parce qu’elles sont hors périmètre ; ne pas omettre une revue applicable pour éviter un blocage.
+Avant l’exécution, enregistrer le périmètre, la révision, la liste ordonnée des
+agents sélectionnés et, le cas échéant, la phase active. L’ordre des phases
+reste libre selon [production-sequences.md](production-sequences.md). Une revue
+de phase ne demande pas de produire les artefacts d’une autre phase avant de
+pouvoir passer. Motiver les revues omises parce qu’elles sont hors périmètre ;
+ne pas omettre une revue applicable pour éviter un blocage.
 
 ## Revues intermédiaires
 
@@ -28,6 +33,20 @@ Suivre les binômes de [feature-implementation.md](feature-implementation.md). C
 13. Documentation, après sa production.
 14. Delivery, après sa préparation.
 
-Cet ordre est le parcours par défaut. Le workflow du besoin peut enregistrer un ordre différent si les dépendances de validation le nécessitent, avant exécution. Tous les agents sélectionnés doivent produire `PASS` pour passer au suivant. Voir [review-result.md](review-result.md) et [correction-loop.md](correction-loop.md).
+Cet ordre est le parcours par défaut. Le workflow du besoin peut enregistrer un
+ordre différent si les dépendances de validation le nécessitent, avant exécution.
+Dans un parcours de production, le passage à l’étape suivante suit la
+[boucle de correction et de reprise](correction-loop.md) et exige que les
+validations applicables aient obtenu `PASS`.
+
+## Revue ponctuelle d’une PR
+
+Sur la révision examinée, mener toutes les revues applicables au périmètre
+demandé. Après un `FAIL` ou un `BLOCKED`, poursuivre les contrôles qui restent
+indépendants de l’échec ou du prérequis manquant. Indiquer les contrôles que
+cette dépendance empêche et ce qui permettrait de les reprendre.
+
+Consolider les résultats des revues sélectionnées avant de publier, selon le
+[format commun](review-result.md).
 
 Ce document décrit un protocole d’orchestration ; il ne lance pas d’agents et ne constitue pas un moteur d’exécution.

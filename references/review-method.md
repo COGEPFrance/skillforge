@@ -67,6 +67,11 @@ Ne pas créer une couche ou un composant uniquement pour satisfaire ce parcours.
 - Examiner les configurations et chemins supportés concernés, au-delà des seules
   valeurs par défaut et des exemples. Ne pas écarter un défaut démontré parce que
   sa condition est rare, ni limiter artificiellement le nombre de constats utiles.
+- Pour chaque garantie modifiée, repérer et vérifier dans la même passe les
+  variantes supportées qui peuvent changer le résultat. Selon le changement,
+  examiner le ciblage, les états existants, les valeurs absentes, les erreurs
+  et la reprise. Après un correctif, rejouer le scénario signalé et vérifier
+  les autres parcours qui dépendent de la règle modifiée.
 - Lorsqu’une même cause semble répétée, rechercher ses autres occurrences dans
   le périmètre revu et regrouper uniquement celles qui constituent le même défaut.
 
