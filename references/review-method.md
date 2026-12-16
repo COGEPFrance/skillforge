@@ -33,6 +33,23 @@ Ne pas créer une couche ou un composant uniquement pour satisfaire ce parcours.
   effectivement examiné et les changements inclus ; ne pas inventer une base
   Git. Dans tous les cas, distinguer les changements des éléments préexistants.
 
+## Discussions de revue précédentes
+
+- Pour une PR, lire les fils ouverts et résolus, réponses comprises, ainsi que
+  les commentaires généraux pertinents. Identifier les correctifs, les décisions
+  qui précisent le contrat et les constats contestés. Signaler les limites
+  d’accès qui affectent la revue.
+- Pour un constat contesté ou annoncé corrigé, vérifier sur la révision
+  examinée si le scénario reste atteignable et produit encore l’effet signalé.
+  Maintenir dans le verdict tout défaut démontré qui empêche la validation,
+  même si le fil est résolu. Consigner séparément toute décision explicite
+  de livrer avec ce risque.
+- Renvoyer au fil existant dans la restitution. Si une objection reste à
+  examiner ou qu’un élément nouveau change l’analyse, expliquer ce que la
+  vérification établit. Lorsque la publication est autorisée, privilégier une
+  réponse dans ce fil. Si le constat et les preuves restent inchangés et que
+  les objections ont été examinées, le renvoi suffit.
+
 ## Établir un constat
 
 - Partir du comportement attendu, des invariants et des erreurs prévues. Lire
